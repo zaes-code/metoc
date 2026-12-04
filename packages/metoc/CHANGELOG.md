@@ -14,6 +14,38 @@ the npm publish dates — when a version actually became installable.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-04
+
+Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.0.
+
+### Changed
+
+- **Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.0** (was 0.5.0), the version
+  `@zaes/military-symbols` uses, so a page drawing both installs one copy of the engine. The engine's
+  changes since 0.5.0 are additions and fixes.
+- **Decoration is painted only near the view** when the renderer passes one (`PaintContext.extent`,
+  new in engine 0.8.0): a 2,000 km instability line at street zoom was 624,403 marks and about
+  2 s a paint, and is now a few hundred marks and under a millisecond. Marks stand where they would
+  on the whole graphic, so nothing moves as the map pans. With no extent everything is painted.
+- **Anchorage - Line (46/120305) and Area (46/120306)** are drawn as Table M-III draws them: separate
+  dash-and-half-disc marks with no dashed line under them; the line's anchor stands between marks
+  and the area's on the bottom of its outline.
+- **Reef (46/120512)** is a jagged line of notched teeth, as drawn, in place of a symmetric zigzag.
+- **The wind barb is drawn at most 300 kt** (six pennants). A larger value, such as a missing-value
+  sentinel in a feed, drew a pennant for every 50 kt.
+- **`validateMetocFeature` reports** a wind faster than the barb draws, a station plot's implausible
+  pressure, pressure change, temperature or dew point (and a dew point above the temperature), a
+  point beyond 90° of latitude, and a longitude that is not a finite number (NaN or infinite). A
+  finite longitude past ±180° is read continuous across the antimeridian, as before, and not reported.
+- **`metocGraphicFromSidc` reads hexadecimal digits**, which MIL-STD-2525E Appendix A allows in an
+  SIDC; a letter in the symbol set or entity is still refused.
+
+### Fixed
+
+- **A large area at a close zoom no longer throws `RangeError: Maximum call stack size exceeded`**
+  (an icing or turbulence area some 2,000 km across, at street zoom), which left the map drawing
+  nothing at all.
+
 ## [0.3.1] — 2026-11-19
 
 Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.5.0.

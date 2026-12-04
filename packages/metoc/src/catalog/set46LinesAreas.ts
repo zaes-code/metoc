@@ -38,12 +38,22 @@ const CUP: GlyphDef = {parts: [{d: 'M5 15A7 7 0 0 1 19 15', width: 1.8}]};
 const CROSS: GlyphDef = {parts: [{d: 'M7 7L17 17M17 7L7 17', width: 2.4}]};
 /** An anchorage area's half disc, bulging to the glyph's foot: into the area, the outline glyph's top being outward. */
 const SMALL_CUP: GlyphDef = {parts: [{d: 'M7 12H17A5 5 0 0 1 7 12Z', width: 1.4}], scale: 0.7};
-/** An anchorage line's half disc, left of the drawn direction: below a line drawn right to left, as drawn. */
-const LINE_CUP: GlyphDef = {parts: [{d: 'M7 12H17A5 5 0 0 0 7 12Z', width: 1.4}], scale: 0.7};
+/**
+ * One mark of an anchorage line: a short bar with a half disc hanging under it, left of the drawn
+ * direction (below a line drawn right to left, as drawn). The bar is wider than the disc, and the
+ * marks stand apart with nothing between them (Table M-III, 120305: "Dash/Chevron Line").
+ */
+const LINE_CUP: GlyphDef = {parts: [{d: 'M4.5 12H19.5M17 12A5 5 0 0 0 7 12', width: 1.4}], scale: 0.7};
 /** A restricted area's T: its bar on the line, its stem left of the drawn direction. */
 const T_MARK: GlyphDef = {parts: [{d: 'M2 19H22M12 19V5', width: 2.4}], anchor: [12, 19], scale: 0.55};
 /** A pipeline's dash and circle, one period of it, so the two never drift apart. */
 const PIPE: GlyphDef = {parts: [{d: 'M0 12H11.5', width: 2.6}, {circle: [17, 12, 6], fill: 'main'}], scale: 0.6};
+/**
+ * One tooth of a reef's jagged line, a period long: a long rise with a notch in it, then a steep
+ * drop back to the line, left of the drawn direction (Table M-III, 120512: "Black Jagged Line").
+ * Repeated a period apart, the teeth join into the sawtooth.
+ */
+const REEF_TOOTH: GlyphDef = {parts: [{d: 'M0 23L5.8 7.2L6.6 13.5L12 1L16 23', width: 1.6}], anchor: [8, 23], scale: 0.7};
 const ANCHOR: GlyphDef = {
     parts: [
         {d: 'M12 3.5V20.5M7.5 6.5H16.5', width: 2},
@@ -97,16 +107,19 @@ export const SET46_LINE_AREA_SPECS = [
     metocSpec('AnchorageLine', 'Ports - Anchorage - Line', POR, 46, '120305', 'Line8', ['magenta'], L({
         color: 'main',
         widthPx: 1.5,
-        dash: [6, 4],
+        // A chain of separate dash-and-half-disc marks, with no line under them.
+        hideLine: true,
         decorations: [
-            {kind: 'glyph', glyph: LINE_CUP, spacingPx: 22},
+            {kind: 'glyph', glyph: LINE_CUP, spacingPx: 19},
             // "Oriented upright on the display as shown."
             {kind: 'glyph', glyph: ANCHOR, spacingPx: 0, at: 'middle', upright: true},
         ],
     })),
+    // A ring of dash-and-half-disc marks, the discs inward, with no line under them, and the anchor
+    // upright on the bottom of the ring, as drawn (its painter puts the centre glyph there).
     metocSpec('AnchorageArea', 'Ports - Anchorage - Area', POR, 46, '120306', 'Area2', ['magenta'], A({
-        outline: {color: 'main', widthPx: 1.5, dash: [6, 4]},
-        outlineGlyph: {glyph: SMALL_CUP, spacingPx: 18},
+        outline: null,
+        outlineGlyph: {glyph: SMALL_CUP, spacingPx: 13},
         centerGlyph: ANCHOR,
     })),
     metocSpec('PierWharfQuay', 'Ports - Pier/Wharf/Quay', POR, 46, '120308', 'Line1', [CHART_GRAY], L({color: 'main', widthPx: 2.5})),
@@ -130,7 +143,7 @@ export const SET46_LINE_AREA_SPECS = [
     metocSpec('FoulGroundArea', 'Dangers/Hazards - Foul Ground - Area', HAZ, 46, '120505', 'Area2', ['gray'], A({outline: null, pattern: {glyph: HASH, spacingPx: 30}})),
     metocSpec('KelpArea', 'Dangers/Hazards - Kelp/Seaweed - Area', HAZ, 46, '120507', 'Area2', ['gray'], A({outline: null, pattern: {glyph: KELP, spacingPx: 34}})),
     metocSpec('Breakers', 'Dangers/Hazards - Breakers', HAZ, 46, '120511', 'Line1', [CHART_GRAY], L({color: 'main', widthPx: 1.5, dash: [5, 4]})),
-    metocSpec('Reef', 'Dangers/Hazards - Reef', HAZ, 46, '120512', 'Line1', ['black'], L({color: 'main', widthPx: 1.4, decorations: [{kind: 'zigzag', amplitudePx: 11, wavelengthPx: 9}]})),
+    metocSpec('Reef', 'Dangers/Hazards - Reef', HAZ, 46, '120512', 'Line1', ['black'], L({color: 'main', widthPx: 1.4, hideLine: true, decorations: [{kind: 'glyph', glyph: REEF_TOOTH, spacingPx: 14}]})),
     metocSpec('DiscoloredWater', 'Dangers/Hazards - Discolored Water', HAZ, 46, '120514', 'Area2', [WATER_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 1.5, dash: [1, 2]}})),
 
     // Currents: an arrow, with no feather on the ebb and one on the flood.

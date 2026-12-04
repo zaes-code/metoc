@@ -119,7 +119,7 @@ const TEXT = 4.8;
 const EGG_SCALE = 1.8;
 
 /** The egg as a glyph: a halo-filled oval in the standard's black, its rows of figures and lines. */
-export function eggGlyph(egg: EggCode): GlyphDef {
+function eggGlyph(egg: EggCode): GlyphDef {
     const parts: GlyphPart[] = [{d: `M${CX - RX} ${CY}A${RX} ${RY} 0 1 0 ${CX + RX} ${CY}A${RX} ${RY} 0 1 0 ${CX - RX} ${CY}Z`, fill: 'halo', stroke: 'black', width: 0.7}];
     for (const y of LINES) {
         const half = RX * Math.sqrt(1 - ((y - CY) / RY) ** 2);

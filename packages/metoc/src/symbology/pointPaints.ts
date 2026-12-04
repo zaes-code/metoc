@@ -30,7 +30,7 @@ import {paintGlyph} from './glyph.js';
 import type {Painter, PainterInput} from './paints.js';
 
 /** The letter size of a pressure centre, in CSS pixels. */
-export const CENTRE_LETTER_PX = 30;
+const CENTRE_LETTER_PX = 30;
 /** The size of the height written in a tropopause box, in CSS pixels. */
 const TROPOPAUSE_VALUE_PX = 15;
 /** The wind barb's shaft, in CSS pixels from the anchor to the tip. */
@@ -100,12 +100,19 @@ const calmWinds: Painter = (input) => {
     return [ring(11), ring(4)];
 };
 
+/** The fastest wind a barb draws, in knots: six pennants. Faster is drawn at this, and reported. */
+export const MAX_DRAWN_WIND_KT = 300;
+
 /**
  * The barbs for a speed, from the tip back: how many pennants, full barbs and half barbs, after
  * Table M-I's rounding. `null` for a missing speed.
  */
 export function barbCounts(speed: number | undefined): {pennants: number; barbs: number; halves: number} | null {
     if (speed === undefined || !isFinite(speed)) return null;
+    // A pennant for every 50 kt runs down the shaft without end; a bad value in a feed (99999 for
+    // missing) must not paint thousands. Above any wind measured, even in a jet stream, the barb is
+    // drawn at the cap, and validateMetocFeature says why.
+    speed = Math.min(speed, MAX_DRAWN_WIND_KT);
     // Under 2.5 kt is the shaft alone (Table M-I's 1-2 kt); 3-4 kt rounds to a half barb, as the WMO
     // station model draws 3-7 kt. Table M-I gives no rule for 3-4 kt.
     if (speed < 2.5) return {pennants: 0, barbs: 0, halves: 0};

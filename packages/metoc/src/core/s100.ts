@@ -14,6 +14,7 @@
 import type {Position} from 'geojson';
 import {METOC_GRAPHICS, listMetocGraphics, type MetocGraphicName} from './catalog.js';
 import {metocFeature, type MetocFeature, type MetocProperties} from './types.js';
+import {pushAll} from './arrays.js';
 
 // ── a small XML reader ─────────────────────────────────────────────────────────
 
@@ -337,7 +338,7 @@ function partsOf(el: XmlElement, names: Set<string>, byId: ById, depth = 0): Xml
     for (const c of el.children) {
         const e = resolved(c, byId, depth);
         if (names.has(e.name)) out.push(e);
-        else out.push(...partsOf(e, names, byId, depth + 1));
+        else pushAll(out, partsOf(e, names, byId, depth + 1));
     }
     return out;
 }
@@ -521,7 +522,7 @@ export function readS100Dataset(xml: string, options: S100ReadOptions = {}): S10
     // geometry object among them is read where a feature refers to it, not as a feature.
     const members: XmlElement[] = [];
     for (const c of doc.children) {
-        if (c.name === 'members' || c.name === 'member' || c.name === 'imember') members.push(...c.children);
+        if (c.name === 'members' || c.name === 'member' || c.name === 'imember') pushAll(members, c.children);
         else if (!NOT_MEMBERS.has(c.name)) members.push(c);
     }
     const byId: ById = new Map();

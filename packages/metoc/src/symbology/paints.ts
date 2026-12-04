@@ -16,11 +16,11 @@
 
 import {MetocGraphicName as N, type MetocColor, type MetocColorRole, type MetocGraphicSpec} from '../core/catalog.js';
 import {colorOf, getMetocConfig, lineWidth, pipSize} from '../core/config.js';
-import {circleRing, decorationFit, displacedPath, estimateTextWidth, evenSlots, offset, type Paint, type PathWalker, type ProjectedPosition as P, runsOutside, semicircleRing, triangleRing, uprightAngle} from '@zaes/symbology-engine';
+import {circleRing, decorationFit, displacedPath, estimateTextWidth, evenSlots, offset, type Paint, type PathWalker, type ProjectedPosition as P, runsOutside, semicircleRing, type Spans, triangleRing, uprightAngle, type ViewExtent, visibleSlots} from '@zaes/symbology-engine';
 import type {MetocProperties} from '../core/types.js';
 import {AREA_PAINTERS} from './areaPaints.js';
 import {POINT_PAINTERS} from './pointPaints.js';
-import {areaStylePainter, glyphPainter, lineStylePainter} from './stylePaints.js';
+import {areaStylePainter, glyphOnBottomPainter, glyphPainter, lineStylePainter, middleGlyphLinePainter} from './stylePaints.js';
 import {iceAreaPainter} from './eggCode.js';
 
 /** What a painter is handed. */
@@ -31,6 +31,13 @@ export interface PainterInput {
     walker: PathWalker;
     /** Projected meters per CSS pixel. */
     resolution: number;
+    /**
+     * The stretches of the path near the view, when the renderer said what it shows: decoration is
+     * laid only there (`visibleSlots`), each mark where the whole paint has it. Absent: all of it.
+     */
+    spans?: Spans | null;
+    /** The view, in projected meters, when the renderer said. */
+    extent?: ViewExtent;
 }
 
 export type Painter = (input: PainterInput) => Paint[];
@@ -63,6 +70,24 @@ function stroke(coordinates: P[], color: string, widthPx = lineWidth()): Paint {
 }
 
 const whole = (w: PathWalker) => w.slice(0, w.length);
+
+/** Each of `slots` slots' index, `at` of a slot along (½: its middle), when its mark is near the view. */
+function* slotsShown(input: PainterInput, count: number, spacing: number, at = 0.5, pad = 0): Generator<number> {
+    for (const [lo, hi] of visibleSlots(input.spans ?? null, count, spacing, at, pad)) for (let i = lo; i <= hi; i++) yield i;
+}
+
+/** The parts of `runs` (stretches along the path) near the view, each grown by `pad`. All of them with no view. */
+function runsShown(input: PainterInput, runs: readonly [number, number][], pad: number): [number, number][] {
+    const spans = input.spans;
+    if (!spans) return [...runs];
+    const out: [number, number][] = [];
+    for (const [a, b] of runs) for (const [s, e] of spans) {
+        const from = Math.max(a, s - pad);
+        const to = Math.min(b, e + pad);
+        if (to > from) out.push([from, to]);
+    }
+    return out;
+}
 
 /** The line alone, when the graphic is too small on screen for its decoration. */
 function plain(input: PainterInput, dashPx?: readonly number[]): Paint[] {
@@ -130,8 +155,8 @@ function front(opts: FrontOptions): Painter {
             const every = opts.separatorEvery ?? 1;
             const first = opts.separatorEnds ? 0 : 1;
             const last = opts.separatorEnds ? slots.count : slots.count - 1;
-            for (let j = first; j <= last; j++) {
-                if (j % every !== 0) continue;
+            for (const j of slotsShown(input, last + 1, slots.spacing, 0, slots.spacing)) {
+                if (j < first || j % every !== 0) continue;
                 const at = j * slots.spacing;
                 separators.push(j);
                 if (opts.separator === 'dot') gaps.push([at - size * 0.6, at + size * 0.6]);
@@ -150,7 +175,7 @@ function front(opts: FrontOptions): Painter {
             const byStart = [...gaps].sort((x, y) => x[0] - y[0]);
             const widest = byStart.reduce((m, [a, b]) => Math.max(m, b - a), 0);
             let first = 0;
-            for (let i = 0; i < slots.count; i++) {
+            for (const i of slotsShown(input, slots.count, slots.spacing, 0.5, slots.spacing)) {
                 const from = i * slots.spacing;
                 const to = from + slots.spacing;
                 const color = roleColor(input, opts.marks[i % n].role);
@@ -167,7 +192,7 @@ function front(opts: FrontOptions): Painter {
             for (const run of runsOutside(w, gaps)) paints.push(line(run, mainColor(input)));
         }
 
-        for (let i = 0; i < slots.count; i++) {
+        for (const i of slotsShown(input, slots.count, slots.spacing, 0.5, size * 2)) {
             const mark = opts.marks[i % n];
             const at = (i + 0.5) * slots.spacing;
             const color = roleColor(input, mark.role);
@@ -221,12 +246,17 @@ const ridgeAxis: Painter = (input) => {
     if (fit === 0) return plain(input);
     const steps = Math.max(2, Math.round(w.length / (sizePx * 1.2 * fit * res)));
     const half = sizePx * 0.4 * fit * res;
-    const pts: P[] = [];
-    for (let i = 0; i <= steps; i++) {
-        const {point, dir} = w.at((i * w.length) / steps);
-        pts.push(offset(point, dir, 0, i % 2 === 1 ? half : -half));
+    const color = mainColor(input);
+    const out: Paint[] = [];
+    for (const [lo, hi] of visibleSlots(input.spans ?? null, steps + 1, w.length / steps, 0, w.length / steps)) {
+        const pts: P[] = [];
+        for (let i = lo; i <= hi; i++) {
+            const {point, dir} = w.at((i * w.length) / steps);
+            pts.push(offset(point, dir, 0, i % 2 === 1 ? half : -half));
+        }
+        if (pts.length >= 2) out.push(line(pts, color));
     }
-    return [line(pts, mainColor(input))];
+    return out;
 };
 
 /**
@@ -246,7 +276,7 @@ const squallLine: Painter = (input) => {
     const color = mainColor(input);
     const gaps: [number, number][] = [];
     const paints: Paint[] = [];
-    for (let i = 0; i < slots.count; i++) {
+    for (const i of slotsShown(input, slots.count, slots.spacing, 0.5, width)) {
         const at = (i + 0.5) * slots.spacing;
         const {point, dir} = w.at(at);
         // The arms run from 55% of the height behind the line to a point 45% ahead of it, so each
@@ -277,8 +307,10 @@ function dottedWave(dots: 1 | 2): Painter {
         const paints: Paint[] = [];
         // Zero at each end and every half wave; a crest or trough half-way between, at (i + ½) half waves.
         const f = (s: number) => amp * Math.sin((Math.PI * s) / half);
-        const crests = Array.from({length: slots.count}, (_, i) => (i + 0.5) * half);
-        for (const [from, to] of runsBetween(w.length, crests, gapHalf)) paints.push(line(displacedPath(w, from, to, size * 0.25, f), color));
+        const crests = Array.from(slotsShown(input, slots.count, half, 0.5, half), (i) => (i + 0.5) * half);
+        // Between the crests near the view, and only near it: the wave is drawn in quarter-pip steps.
+        const runs = input.spans ? runsShown(input, runsBetween(w.length, crests, gapHalf), half) : runsBetween(w.length, crests, gapHalf);
+        for (const [from, to] of runs) paints.push(line(displacedPath(w, from, to, size * 0.25, f), color));
         const offsets = dots === 2 ? [-size * 0.22, size * 0.22] : [0];
         for (const crest of crests) {
             for (const o of offsets) {
@@ -317,7 +349,7 @@ const convergenceLine: Painter = (input) => {
     const color = mainColor(input);
     const paints: Paint[] = [line(whole(w), color)];
     const reach = size * 0.75;
-    for (let i = 0; i < slots.count; i++) {
+    for (const i of slotsShown(input, slots.count, slots.spacing, 0.5, reach)) {
         const {point, dir} = w.at((i + 0.5) * slots.spacing);
         const side = i % 2 === 0 ? -1 : 1;
         paints.push(stroke([point, offset(point, dir, -reach, side * reach)], color));
@@ -332,13 +364,11 @@ const itd: Painter = (input) => {
     const dash = sizePx * 1.2 * res;
     const gap = sizePx * 0.6 * res;
     const paints: Paint[] = [];
-    let d = 0;
-    let i = 0;
-    while (d < w.length) {
+    const period = dash + gap;
+    for (const i of slotsShown(input, Math.ceil(w.length / period), period, 0, period)) {
+        const d = i * period;
         const run = w.slice(d, Math.min(w.length, d + dash));
         if (run.length >= 2) paints.push(line(run, roleColor(input, input.spec.colors[i % 2])));
-        d += dash + gap;
-        i++;
     }
     return paints;
 };
@@ -359,7 +389,7 @@ const arrowedLine: Painter = (input) => {
     };
     if (fit > 0) {
         const slots = evenSlots(w.length, sizePx * 12 * fit * res);
-        for (let i = 1; i < slots.count; i++) paints.push(chevron(i * slots.spacing));
+        for (const i of slotsShown(input, slots.count, slots.spacing, 0, size)) if (i >= 1) paints.push(chevron(i * slots.spacing));
     }
     paints.push(chevron(w.length));
     return paints;
@@ -422,7 +452,7 @@ function isopleth(dashed: boolean | ((props: MetocProperties) => boolean), optio
  * from its catalog entry's glyph or style ({@link painterFor}); a test holds that every name has
  * one or the other.
  */
-export const METOC_PAINTERS: Readonly<Partial<Record<N, Painter>>> = {
+const METOC_PAINTERS: Readonly<Partial<Record<N, Painter>>> = {
     [N.LowPressureCenter]: POINT_PAINTERS.low,
     [N.CycloneCenter]: POINT_PAINTERS.cyclone,
     [N.TropopauseLow]: POINT_PAINTERS.tropopauseLow,
@@ -471,6 +501,8 @@ export const METOC_PAINTERS: Readonly<Partial<Record<N, Painter>>> = {
     [N.DepthCurve]: isopleth(false, {intervalPx: 320, widthPx: 1.3}),
     [N.DepthContour]: isopleth(false, {intervalPx: 320, widthPx: 1.3}),
     [N.TropicalStormWindArea]: AREA_PAINTERS.tropicalStormWindArea,
+    [N.AnchorageArea]: glyphOnBottomPainter,
+    [N.AnchorageLine]: middleGlyphLinePainter,
     [N.InstrumentFlightRule]: AREA_PAINTERS.solid,
     [N.MarginalVisualFlightRule]: AREA_PAINTERS.scallop,
     [N.Turbulence]: AREA_PAINTERS.dots,

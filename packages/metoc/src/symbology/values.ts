@@ -15,6 +15,7 @@ import {estimateTextWidth, parsePath} from '@zaes/symbology-engine';
 import {MetocCategory, MetocGraphicName as N, type MetocGraphicSpec} from '../core/catalog.js';
 import type {GlyphDef, GlyphPart} from '../core/specTypes.js';
 import type {MetocProperties} from '../core/types.js';
+import {minMax} from '../core/arrays.js';
 
 /** The graphics whose value is a height Table M-II writes "in 3 digits". */
 function isThreeDigitHeight(spec: MetocGraphicSpec): boolean {
@@ -55,7 +56,9 @@ function rectangleOf(part: PathPart): [number, number, number, number] | undefin
     }
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
-    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const [x0, x1] = minMax(xs);
+    const [y0, y1] = minMax(ys);
+    return [x0, y0, x1, y1];
 }
 
 /**

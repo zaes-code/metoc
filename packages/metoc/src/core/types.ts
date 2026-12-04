@@ -96,7 +96,7 @@ export interface MetocProperties {
 export type MetocFeature = SymbolFeature<'metoc', MetocProperties>;
 
 /** The geometry for drawn points: a point's first point, a line as is, an area as a closed ring. */
-export function geometryFor(name: MetocGraphicName, points: readonly Position[]): Point | LineString | Polygon {
+function geometryFor(name: MetocGraphicName, points: readonly Position[]): Point | LineString | Polygon {
     return geometryForKind(getMetocSpec(name).geometry, points);
 }
 

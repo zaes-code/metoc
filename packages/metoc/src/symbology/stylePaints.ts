@@ -8,15 +8,15 @@
  * value written in the middle — and hands the engine METOC's palette, line width and label style.
  */
 
-import {offset, paintAreaStyle, paintLineStyle, type Paint, type StyleContext} from '@zaes/symbology-engine';
+import {evenSlots, GLYPH_PX, offset, parsePath, paintAreaStyle, paintLineStyle, type Paint, type StyleContext, visibleSlots} from '@zaes/symbology-engine';
 import {getMetocConfig, lineWidth} from '../core/config.js';
-import type {AreaStyleDef, LineDecoration, LineStyleDef} from '../core/specTypes.js';
+import type {AreaStyleDef, GlyphDef, LineDecoration, LineStyleDef} from '../core/specTypes.js';
 import {metocGlyphColors, paintGlyph, resolveGlyphColor} from './glyph.js';
 import type {Painter, PainterInput} from './paints.js';
 import {fitValueBox} from './values.js';
 
 /** The graphic's main colour, honouring an operator's choice where the standard allows one. */
-export function mainColorOf(input: PainterInput): string {
+function mainColorOf(input: PainterInput): string {
     const {spec, props} = input;
     if (spec.operatorColor && props.color) return props.color;
     return resolveGlyphColor(spec.colors[0], '') ?? 'black';
@@ -25,7 +25,7 @@ export function mainColorOf(input: PainterInput): string {
 /** What the engine's style painters draw with, for one METOC graphic. */
 function styleContext(input: PainterInput): StyleContext {
     const cfg = getMetocConfig();
-    return {walker: input.walker, resolution: input.resolution, main: mainColorOf(input), colors: metocGlyphColors(), lineWidth: lineWidth(), label: {size: cfg.labelSize, halo: cfg.labelHalo}};
+    return {walker: input.walker, resolution: input.resolution, main: mainColorOf(input), colors: metocGlyphColors(), lineWidth: lineWidth(), label: {size: cfg.labelSize, halo: cfg.labelHalo}, extent: input.extent};
 }
 
 /** A point drawn as its icon, a boxed value's box widened to hold it. */
@@ -44,6 +44,44 @@ export const lineStylePainter: Painter = (input) => {
     if (!arrow) return paintLineStyle(style, ctx);
     const bare = {...style, decorations: style.decorations!.map((d) => (d === arrow ? {...arrow, feathers: 0} : d))};
     return [...paintLineStyle(bare, ctx), ...feathers(arrow, style.widthPx ?? ctx.lineWidth, ctx)];
+};
+
+/** Half how wide a glyph is drawn, in CSS pixels: its paths' horizontal extent, not its box. */
+function glyphHalfPx(g: GlyphDef): number {
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const part of g.parts) {
+        if (!('d' in part) || !part.d) continue;
+        for (const sub of parsePath(part.d)) for (const [x] of sub.points) [lo, hi] = [Math.min(lo, x), Math.max(hi, x)];
+    }
+    const width = hi > lo ? hi - lo : (g.box ?? 24);
+    return (width * GLYPH_PX * (g.scale ?? 1)) / 2;
+}
+
+/**
+ * A chain of marks with one glyph standing in the middle of it, the marks left out where that glyph
+ * stands: the anchorage line's anchor sits between its dash-and-half-disc marks, never over one
+ * (Table M-III, 120305).
+ */
+export const middleGlyphLinePainter: Painter = (input) => {
+    const style = input.spec.lineStyle as LineStyleDef;
+    const ctx = styleContext(input);
+    type GlyphDeco = Extract<LineDecoration, {kind: 'glyph'}>;
+    const glyphs = (style.decorations ?? []).filter((d): d is GlyphDeco => d.kind === 'glyph');
+    const middle = glyphs.find((d) => d.at === 'middle');
+    const repeat = glyphs.find((d) => (d.at ?? 'repeat') === 'repeat');
+    if (!middle || !repeat) return paintLineStyle(style, ctx);
+    const paints = paintLineStyle({...style, decorations: style.decorations!.filter((d) => d !== repeat)}, ctx);
+    const {walker: w, resolution: res} = ctx;
+    const slots = evenSlots(w.length, repeat.spacingPx * res);
+    const clear = (glyphHalfPx(middle.glyph) + glyphHalfPx(repeat.glyph)) * res;
+    for (const [lo, hi] of visibleSlots(input.spans ?? null, slots.count, slots.spacing)) for (let i = lo; i <= hi; i++) {
+        const d = (i + 0.5) * slots.spacing;
+        if (Math.abs(d - w.length / 2) < clear) continue;
+        const {point, dir} = w.at(d);
+        for (const p of paintGlyph(repeat.glyph, {at: point, resolution: res, main: ctx.main, rotation: Math.atan2(dir[1], dir[0])})) paints.push(p);
+    }
+    return paints;
 };
 
 /**
@@ -68,12 +106,30 @@ function feathers(arrow: Extract<LineDecoration, {kind: 'arrow'}>, widthPx: numb
 }
 
 /** A plain area: fill, outline, pattern, dots, outline glyphs and centred text. */
-export const areaStylePainter: Painter = (input) => {
+export const areaStylePainter: Painter = (input) => paintArea(input, input.spec.areaStyle as AreaStyleDef);
+
+/**
+ * An area whose centre glyph stands on the bottom of its outline, upright and straddling it, rather
+ * than in the middle: the anchorage area's anchor, as Table M-III draws it (120306).
+ */
+export const glyphOnBottomPainter: Painter = (input) => {
+    const style = input.spec.areaStyle as AreaStyleDef;
+    const glyph = style.centerGlyph;
+    const paints = paintArea(input, {...style, centerGlyph: undefined});
+    if (!glyph) return paints;
+    const ring = input.walker.path;
+    if (ring.length === 0) return paints;
+    let bottom = ring[0];
+    for (const p of ring) if (p[1] < bottom[1]) bottom = p;
+    return [...paints, ...paintGlyph(glyph, {at: bottom, resolution: input.resolution, main: mainColorOf(input)})];
+};
+
+function paintArea(input: PainterInput, style: AreaStyleDef): Paint[] {
     const {spec, props} = input;
-    return paintAreaStyle(spec.areaStyle as AreaStyleDef, styleContext(input), {
+    return paintAreaStyle(style, styleContext(input), {
         // Area2: colour-filled with no outer boundary line, when the operator asks for it.
         filled: props.filled && spec.drawRule === 'Area2' ? {opacity: getMetocConfig().areaFillOpacity} : undefined,
         dash: props.dashed && spec.operatorDash ? [10, 6] : undefined,
         text: spec.valueField ? props.value?.trim() : undefined,
     });
-};
+}

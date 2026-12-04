@@ -43,17 +43,20 @@ const WIND_PLOT_ENTITY = '140200';
 
 /**
  * The graphic a SIDC names, or `undefined`. Accepts the 20-digit 2525D form and the 30-digit
- * 2525E form, any version, and ignores the identity and modifier positions: a METOC line is
- * named by its symbol set and entity code alone. A Wind Plot (version `10` or `11`, or a 30-digit
+ * 2525E form, in the hexadecimal digits Appendix A allows, any version, and ignores the identity
+ * and modifier positions: a METOC line is named by its symbol set and entity code alone. A Wind Plot (version `10` or `11`, or a 30-digit
  * base 2525E code, version `13`; set 45, entity 140200) reads as the wind barb, which draws its
  * Point5 rule; no code is ever written for the barb, since 2525E Change 1 gives it none.
  */
 export function metocGraphicFromSidc(sidc: string): MetocGraphicName | undefined {
-    const digits = sidc.trim();
-    if (!/^\d{20}(\d{10})?$/.test(digits)) return undefined;
+    const digits = sidc.trim().toUpperCase();
+    // Appendix A, A.5.1: "The SIDC shall only use the hexadecimal range of values (0-9 and A-F)" —
+    // a frame shape or a later version may carry a letter. A METOC symbol set and entity are decimal.
+    if (!/^[0-9A-F]{20}([0-9A-F]{10})?$/.test(digits)) return undefined;
     const set = digits.slice(4, 6);
     if (set !== '45' && set !== '46') return undefined;
     const entity = digits.slice(10, 16);
+    if (!/^\d{6}$/.test(entity)) return undefined;
     const version = digits.slice(0, 2);
     const windPlotVersion = WIND_PLOT_VERSIONS.has(version) && (version !== '13' || digits.length === 30);
     if (set === '45' && entity === WIND_PLOT_ENTITY && windPlotVersion) return MetocGraphicName.WindBarb;

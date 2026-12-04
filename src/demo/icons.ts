@@ -36,7 +36,7 @@ const PATHS: Record<string, string> = {
 };
 
 /** The SVG markup for an icon. */
-export function iconSvg(name: string, size = 16): string {
+function iconSvg(name: string, size = 16): string {
     const body = PATHS[name] ?? '';
     return `<svg class="icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }

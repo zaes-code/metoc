@@ -13,13 +13,12 @@
 import type {Feature, FeatureCollection, LineString, Point, Polygon} from 'geojson';
 import {getMetocSpec, isMetocGraphicName, minimumPoints} from './catalog.js';
 import {getMetocConfig} from './config.js';
-import {catmullRom, catmullRomClosed, fromMercator, type Paint, type PaintContext, paintsToGeoJSON, pointInRing, type ProjectedPosition, type SymbolPainter, toMercator, uprightAngle, walker, pointSizeScale, pointZoomFactor} from '@zaes/symbology-engine';
+import {catmullRom, catmullRomClosed, fromMercator, type Paint, type PaintContext, paintsToGeoJSON, pointInRing, type ProjectedPosition, type SymbolPainter, toMercator, uprightAngle, VIEW_MARGIN_PX, visibleSpans, walker, pointSizeScale, pointZoomFactor} from '@zaes/symbology-engine';
 import {drawnPoints, type MetocFeature, type MetocProperties} from './types.js';
 import {dateTimeAnchor, interiorPoint} from '../symbology/areaPaints.js';
 import {painterFor} from '../symbology/paints.js';
 import {displayedValue, withDisplayedValue} from '../symbology/values.js';
 
-export {paintsToGeoJSON};
 
 /** Points per segment of the curve: 8 showed facets where a long segment bent hard. */
 const CURVE_SAMPLES = 16;
@@ -48,7 +47,7 @@ export function paintedPath(projected: readonly ProjectedPosition[], closed = fa
  * S-412 graphic, whose S-100 geometry is exact (a warning's corners, an ice edge's vertices) and is
  * drawn straight between its points.
  */
-export function smoothsFor(spec: {source?: string}): boolean {
+function smoothsFor(spec: {source?: string}): boolean {
     return !spec.source && getMetocConfig().smoothLines;
 }
 
@@ -77,7 +76,10 @@ export function paintMetocPath(props: MetocProperties, projected: readonly Proje
     // a scaled resolution scales the shapes about the anchor; text sizes and stroke widths are pixels
     // a resolution does not touch, so they are scaled after.
     const scale = spec.geometry === 'point' ? metocPointScale(props, context.resolution) : 1;
-    let paints = painter({spec, props: withDisplayedValue(spec, props), walker: w, resolution: context.resolution * scale});
+    // Decoration far off screen is left out, when the renderer said what it shows (a point has none to leave).
+    const extent = spec.geometry === 'point' ? undefined : context.extent;
+    const spans = extent ? visibleSpans(w, extent, VIEW_MARGIN_PX * context.resolution) : null;
+    let paints = painter({spec, props: withDisplayedValue(spec, props), walker: w, resolution: context.resolution * scale, spans, extent});
     if (scale !== 1) paints = paints.map((p) => scalePixels(p, scale));
     // A point's value shrinks with it, and is dropped once too small to read, as an area's label is
     // (below the smallest size a small symbol writes it at full size).

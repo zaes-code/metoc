@@ -1,6 +1,6 @@
 import {MetocGraphicName as N} from '../core/catalog';
 import {type Paint, type ProjectedPosition as P} from '@zaes/symbology-engine';
-import {paintMetocPath} from '../core/render';
+import {paintMetocPath, paintedPath} from '../core/render';
 
 const res = 10;
 /** A straight line `px` pixels long, drawn right to left as Table M-III draws them (its first point on the right). */
@@ -74,6 +74,51 @@ describe('Pipelines (Table M-III): dash and circle in step', () => {
             expect(circles.length).toBeGreaterThan(3);
             expect(dashes).toHaveLength(circles.length);
             for (let i = 0; i < circles.length; i++) expect(Math.abs(circles[i] - dashes[i]) / res).toBeLessThan(0.5);
+        }
+    });
+});
+
+describe('Anchorage (Table M-III, 120305 and 120306): dash-and-half-disc marks with nothing between them', () => {
+    const longest = (paints: Paint[]) => Math.max(...paints.filter((p) => p.geometry.type === 'LineString').map((p) => {
+        const c = coordsOf(p);
+        return Math.hypot(c[c.length - 1][0] - c[0][0], c[c.length - 1][1] - c[0][1]);
+    }));
+
+    it('a line: no stroke runs from one mark to the next, and the anchor stands between marks', () => {
+        const paints = paintMetocPath({name: N.AnchorageLine}, westward(400), {resolution: res});
+        // The longest stroke is the anchor's 21 px shank; a line under the marks would be 400 px.
+        expect(longest(paints)).toBeLessThan(25 * res);
+        // The marks' bars (the 2-point strokes on the line) keep clear of the anchor in the middle.
+        const bars = paints.map(coordsOf).filter((c) => c.length === 2 && Math.abs(c[0][1]) < 1e-6 && Math.abs(c[1][1]) < 1e-6);
+        expect(bars.length).toBeGreaterThan(10);
+        for (const b of bars) expect(Math.abs((b[0][0] + b[1][0]) / 2 - 200 * res)).toBeGreaterThan(16 * res);
+    });
+
+    it('an area: no outline under the marks, and the anchor on the bottom of the ring', () => {
+        const ring: P[] = [[0, 0], [300 * res, 0], [300 * res, 200 * res], [0, 200 * res]];
+        const paints = paintMetocPath({name: N.AnchorageArea}, ring, {resolution: res});
+        expect(longest(paints)).toBeLessThan(40 * res);
+        // The anchor's shank: a vertical stroke, standing across the bottom of the ring as painted.
+        const bottom = Math.min(...paintedPath(ring, true).map((p) => p[1]));
+        const shank = paints.map(coordsOf).find((c) => c.length === 2 && Math.abs(c[0][0] - c[1][0]) < 1e-6 && Math.abs(c[0][1] - c[1][1]) > 15 * res)!;
+        expect(shank).toBeDefined();
+        expect(Math.min(shank[0][1], shank[1][1])).toBeLessThan(bottom);
+        expect(Math.max(shank[0][1], shank[1][1])).toBeGreaterThan(bottom);
+    });
+});
+
+describe('Reef (Table M-III, 120512): a jagged line, each tooth a notched rise and a steep drop', () => {
+    it('draws asymmetric teeth on the left of the drawn direction, with no line under them', () => {
+        const paints = paintMetocPath({name: N.Reef}, eastward(400), {resolution: res});
+        const teeth = paints.map(coordsOf).filter((c) => c.length === 5);
+        expect(teeth.length).toBeGreaterThan(20);
+        for (const t of teeth) {
+            // Drawn eastward, left is north: the peak is above the line, nearer the tooth's end than its start.
+            const peak = t.reduce((a, b) => (b[1] > a[1] ? b : a));
+            expect(peak[1]).toBeGreaterThan(5 * res);
+            expect(peak[0] - t[0][0]).toBeGreaterThan(0.6 * (t[4][0] - t[0][0]));
+            // The notch: the rise dips once before the peak.
+            expect(t[2][1]).toBeLessThan(t[1][1]);
         }
     });
 });

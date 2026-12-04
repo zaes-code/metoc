@@ -163,5 +163,10 @@ describe('SIDCs', () => {
         expect(metocGraphicFromSidc('10032500001103010000')).toBeUndefined();
         expect(metocGraphicFromSidc('1003450000110301')).toBeUndefined();
         expect(metocGraphicFromSidc('abc')).toBeUndefined();
+        // A letter is allowed only where Appendix A's hexadecimal reaches, not in a METOC set or entity.
+        expect(metocGraphicFromSidc('15004500001103010000000000A000')).toBe(MetocGraphicName.ColdFront);
+        expect(metocGraphicFromSidc('150045000011030100000000000a00')).toBe(MetocGraphicName.ColdFront);
+        expect(metocGraphicFromSidc('1500450000110A0100000000000000')).toBeUndefined();
+        expect(metocGraphicFromSidc('15004G000011030100000000000000')).toBeUndefined();
     });
 });

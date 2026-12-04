@@ -17,6 +17,7 @@
  */
 
 import {parseXml, type XmlElement} from './s100.js';
+import {pushAll} from './arrays.js';
 
 // ── the catalogue ──────────────────────────────────────────────────────────────
 
@@ -191,7 +192,7 @@ export function readS100ExchangeCatalogue(xml: string): S100ExchangeCatalogue {
     const root = parseXml(xml);
     const records: XmlElement[] = [];
     for (const c of root.children) {
-        if (c.name === 'datasetDiscoveryMetadata') records.push(...c.children);
+        if (c.name === 'datasetDiscoveryMetadata') pushAll(records, c.children);
         else if (c.name.endsWith('_DatasetDiscoveryMetadata')) records.push(c);
     }
     const datasets = records.map(readDataset).filter((d): d is S100DatasetEntry => !!d);
@@ -375,7 +376,7 @@ async function signedBy(cert: X509, issuer: X509): Promise<boolean> {
 }
 
 /** A certificate as DER, from DER bytes, base64 or PEM. */
-export function certificateDer(cert: Uint8Array | string): Uint8Array {
+function certificateDer(cert: Uint8Array | string): Uint8Array {
     if (typeof cert !== 'string') return cert;
     return base64Bytes(cert.replace(/-----(BEGIN|END) CERTIFICATE-----/g, ''));
 }

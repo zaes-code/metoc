@@ -29,7 +29,7 @@ import {S411_SPECS} from '../catalog/s411.js';
 import {S412_SPECS} from '../catalog/s412.js';
 import type {MetocSpecDef} from './specTypes.js';
 
-export {MetocCategory, metocSpec} from './specTypes.js';
+export {MetocCategory} from './specTypes.js';
 export type {
     AreaStyleDef,
     GlyphColor,

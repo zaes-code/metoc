@@ -16,7 +16,7 @@ const W = MetocCategory.MarineWarnings;
 export const S100_PX_PER_MM = 96 / 25.4;
 
 /** The S-412 day palette, by its colour tokens (portrayal catalogue colorProfile.xml). */
-export const S412_COLORS = {
+const S412_COLORS = {
     WXGRN: '#00ff00',
     WXYLW: '#ffff00',
     WXORG: '#ffa500',

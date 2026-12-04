@@ -24,16 +24,17 @@
  * - An absent value or date-time draws nothing; an empty one never draws an empty box.
  */
 
-import {arcOver, boundsOf, circleRing, decorationFit, estimateTextWidth, evenSlots, fitScaleInRing, offset, outwardSide, type Paint, type PathWalker, pointInRing, type ProjectedPosition as P, ringCentroid, runsOutside, uprightAngle} from '@zaes/symbology-engine';
+import {arcOver, boundsOf, circleRing, decorationFit, estimateTextWidth, evenSlots, fitScaleInRing, offset, outwardSide, type Paint, type PathWalker, pointInRing, type ProjectedPosition as P, ringCentroid, runsOutside, uprightAngle, VIEW_MARGIN_PX, visibleSlots, WORLD_WIDTH} from '@zaes/symbology-engine';
 import {getMetocConfig, lineWidth, pipSize} from '../core/config.js';
 import type {MetocColor} from '../core/catalog.js';
 import type {Painter, PainterInput} from './paints.js';
 import {colorOf} from '../core/config.js';
+import {minMax, pushAll} from '../core/arrays.js';
 
 /** Share of an area's on-screen size its centred label may stand. */
-export const AREA_LABEL_SHARE = 0.4;
+const AREA_LABEL_SHARE = 0.4;
 /** Share of a graphic's on-screen size a label outside it may stand. */
-export const OUTSIDE_LABEL_SHARE = 0.25;
+const OUTSIDE_LABEL_SHARE = 0.25;
 /** Below this a label is not drawn: text that small is noise, not information. */
 export const MIN_LABEL_PX = 7;
 
@@ -105,9 +106,14 @@ function outline(input: PainterInput, style: OutlineStyle, color: string, gaps: 
             if (fit === 0) return runs().map((r) => lineMark(r));
             const slots = evenSlots(w.length, spacingPx * fit * res);
             const side = outwardSide(w.path);
-            const pts: P[] = [];
-            for (let i = 0; i < slots.count; i++) pts.push(...arcOver(w, i * slots.spacing, (i + 1) * slots.spacing, side).slice(i === 0 ? 0 : 1));
-            return [lineMark(pts)];
+            // One run of scallops per stretch near the view (the whole ring with no view).
+            const out: Paint[] = [];
+            for (const [lo, hi] of visibleSlots(input.spans ?? null, slots.count, slots.spacing, 0.5, slots.spacing)) {
+                const pts: P[] = [];
+                for (let i = lo; i <= hi; i++) pushAll(pts, arcOver(w, i * slots.spacing, (i + 1) * slots.spacing, side).slice(i === lo ? 0 : 1));
+                out.push(lineMark(pts));
+            }
+            return out;
         }
         case 'dots': {
             // Turbulence: a ring of dots and no line.
@@ -117,8 +123,8 @@ function outline(input: PainterInput, style: OutlineStyle, color: string, gaps: 
             const slots = evenSlots(w.length, spacingPx * fit * res);
             const r = sizePx * 0.28 * fit * res;
             const out: Paint[] = [];
-            for (let i = 0; i < slots.count; i++) {
-                out.push({role: 'decoration', geometry: {type: 'Polygon', coordinates: [circleRing(w.at(i * slots.spacing).point, r)]}, fill: {color}});
+            for (const [lo, hi] of visibleSlots(input.spans ?? null, slots.count, slots.spacing, 0, r)) {
+                for (let i = lo; i <= hi; i++) out.push({role: 'decoration', geometry: {type: 'Polygon', coordinates: [circleRing(w.at(i * slots.spacing).point, r)]}, fill: {color}});
             }
             return out;
         }
@@ -133,7 +139,7 @@ function outline(input: PainterInput, style: OutlineStyle, color: string, gaps: 
             const tick = sizePx * 0.7 * fit * res;
             const inward = -outwardSide(w.path);
             const out: Paint[] = [];
-            for (let i = 0; i < slots.count; i++) {
+            for (const [lo, hi] of visibleSlots(input.spans ?? null, slots.count, slots.spacing, 0, slots.spacing)) for (let i = lo; i <= hi; i++) {
                 const from = i * slots.spacing;
                 out.push(lineMark(w.slice(from, from + dash)));
                 const {point, dir} = w.at(from + dash / 2);
@@ -199,10 +205,10 @@ function area(style: OutlineStyle): Painter {
         if (props.filled && spec.drawRule === 'Area2') {
             paints.push({role: 'decoration', geometry: {type: 'Polygon', coordinates: [ring]}, fill: {color, opacity: getMetocConfig().areaFillOpacity}});
         } else {
-            paints.push(...outline(input, style, color, []));
+            pushAll(paints, outline(input, style, color, []));
         }
         const value = props.value?.trim();
-        if (value && spec.valueField) paints.push(...centredLabel(ring, value, color, res));
+        if (value && spec.valueField) pushAll(paints, centredLabel(ring, value, color, res));
         return paints;
     };
 }
@@ -242,7 +248,7 @@ const tropicalStormWindArea: Painter = (input) => {
             }
         }
     }
-    paints.push(...outline(input, 'solid', color, gaps));
+    pushAll(paints, outline(input, 'solid', color, gaps));
     if (valueLabel) paints.push(valueLabel);
 
     const dtg = props.dtg?.trim();
@@ -310,7 +316,8 @@ export function bandAxis(ring: readonly P[]): {centre: P; axis: P; normal: P; fr
     const axis: P = [Math.cos(angle), Math.sin(angle)];
     const normal: P = [-axis[1], axis[0]];
     const ts = ring.map((p) => (p[0] - c[0]) * axis[0] + (p[1] - c[1]) * axis[1]);
-    return {centre: c, axis, normal, from: Math.min(...ts), to: Math.max(...ts)};
+    const [from, to] = minMax(ts);
+    return {centre: c, axis, normal, from, to};
 }
 
 /**
@@ -335,6 +342,26 @@ function crossings(p: P, dir: P, ring: readonly P[], edges?: readonly number[]):
         if (t >= 0 && t <= 1) out.push(s);
     }
     return out;
+}
+
+/**
+ * The stretch of the band's axis, as distances along it from `centre`, that the view (grown by
+ * `margin`) covers: everything with no view. The copy of the view nearest the band is used.
+ */
+function axisInView(input: PainterInput, centre: P, axis: P, margin: number): [number, number] {
+    const e = input.extent;
+    if (!e) return [-Infinity, Infinity];
+    const shift = Math.round((centre[0] - (e[0] + e[2]) / 2) / WORLD_WIDTH) * WORLD_WIDTH;
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const x of [e[0] - margin, e[2] + margin]) {
+        for (const y of [e[1] - margin, e[3] + margin]) {
+            const t = (x + shift - centre[0]) * axis[0] + (y - centre[1]) * axis[1];
+            lo = Math.min(lo, t);
+            hi = Math.max(hi, t);
+        }
+    }
+    return [lo, hi];
 }
 
 /** The convergence zone: two rails along the band's long sides, joined by rungs in groups of two and three. */
@@ -362,15 +389,19 @@ const convergenceZone: Painter = (input) => {
     spans.sort((x, y) => x.lo - y.lo);
     let next = 0;
     let active: typeof spans = [];
-    for (let i = 0; i <= steps; i++) {
+    // Only the part of the axis the view covers, when the renderer said what it shows.
+    const [tLo, tHi] = axisInView(input, centre, axis, VIEW_MARGIN_PX * res + 3 * pipSize() * 7 * res);
+    const stepT = (to - from - 2 * inset) / steps;
+    const iLo = Math.max(0, Math.floor((tLo - from - inset) / stepT) - 1);
+    const iHi = Math.min(steps, Math.ceil((tHi - from - inset) / stepT) + 1);
+    for (let i = iLo; i <= iHi; i++) {
         const t = from + inset + ((to - from - 2 * inset) * i) / steps;
         const p: P = [centre[0] + axis[0] * t, centre[1] + axis[1] * t];
         while (next < spans.length && spans[next].lo <= t) active.push(spans[next++]);
         active = active.filter((e) => e.hi >= t);
         const ks = crossings(p, normal, ring, active.map((e) => e.i));
         if (ks.length < 2) continue;
-        const hi = Math.max(...ks);
-        const lo = Math.min(...ks);
+        const [lo, hi] = minMax(ks);
         const top: P = [p[0] + normal[0] * hi, p[1] + normal[1] * hi];
         const bottom: P = [p[0] + normal[0] * lo, p[1] + normal[1] * lo];
         tops.push(top);
@@ -385,8 +416,12 @@ const convergenceZone: Painter = (input) => {
     const sizePx = pipSize();
     const periodM = sizePx * 7 * res;
     const offsets = [0, 0.6, 3.5, 4.1, 4.7].map((k) => k * sizePx * res);
-    const length = samples[samples.length - 1].t - samples[0].t;
-    const slots = evenSlots(length, periodM);
+    // The rungs' rhythm runs from the band's own start, so a view that shows part of the band lays
+    // them where the whole band has them.
+    const first = samples[0].t;
+    const last = samples[samples.length - 1].t;
+    const t0 = input.extent ? from + inset : first;
+    const slots = evenSlots((input.extent ? to - inset : last) - t0, periodM);
     const rungAt = (t: number) => {
         // The sample nearest t: rungs follow the rails' own spacing, so they always meet them. The
         // samples are in order along the axis, so a binary search: a scan per rung would make the
@@ -400,11 +435,13 @@ const convergenceZone: Painter = (input) => {
         }
         return Math.abs(samples[hi].t - t) < Math.abs(samples[lo].t - t) ? samples[hi] : samples[lo];
     };
-    for (let i = 0; i < slots.count; i++) {
-        const base = samples[0].t + i * slots.spacing + slots.spacing * 0.2;
+    const iFirst = Math.max(0, Math.floor((first - t0) / slots.spacing) - 1);
+    for (let i = iFirst; i < slots.count; i++) {
+        const base = t0 + i * slots.spacing + slots.spacing * 0.2;
+        if (base > last) break;
         for (const off of offsets) {
             const t = base + off;
-            if (t > samples[samples.length - 1].t) continue;
+            if (t < first || t > last) continue;
             // Slanted as Table M-II draws them: each rung's top a fifth of the band's width further along.
             const s = rungAt(t);
             const top = rungAt(t + 0.2 * Math.hypot(s.top[0] - s.bottom[0], s.top[1] - s.bottom[1])).top;
