@@ -80,20 +80,20 @@ export function metocThumbnailSvg(name: MetocGraphicName, options: ThumbnailOpti
     for (const p of paints) {
         const dash = p.stroke?.dashPx ? ` stroke-dasharray="${p.stroke.dashPx.map((d) => num(d * resolution)).join(' ')}"` : '';
         const stroke = p.stroke
-            ? ` stroke="${p.stroke.color}" stroke-width="${num(p.stroke.widthPx * resolution)}" stroke-linecap="round" stroke-linejoin="round"${dash}`
+            ? ` stroke="${esc(p.stroke.color)}" stroke-width="${num(p.stroke.widthPx * resolution)}" stroke-linecap="round" stroke-linejoin="round"${dash}`
             : ' stroke="none"';
         if (p.geometry.type === 'LineString') {
             parts.push(`<polyline points="${p.geometry.coordinates.map(pt).join(' ')}" fill="none"${stroke}/>`);
         } else if (p.geometry.type === 'Polygon') {
             const opacity = p.fill?.opacity !== undefined ? ` fill-opacity="${num(p.fill.opacity)}"` : '';
-            parts.push(`<polygon points="${p.geometry.coordinates[0].map(pt).join(' ')}" fill="${p.fill?.color ?? 'none'}"${opacity}${stroke}/>`);
+            parts.push(`<polygon points="${p.geometry.coordinates[0].map(pt).join(' ')}" fill="${esc(p.fill?.color ?? 'none')}"${opacity}${stroke}/>`);
         } else if (p.text) {
             const x = p.geometry.coordinates[0];
             const y = height - p.geometry.coordinates[1];
             const deg = (-p.text.rotation * 180) / Math.PI;
             parts.push(
                 `<text x="${num(x)}" y="${num(y)}" transform="rotate(${num(deg)} ${num(x)} ${num(y)})" font-family="sans-serif" ` +
-                    `font-size="${num(p.text.sizePx * resolution)}" text-anchor="middle" dominant-baseline="central" fill="${p.text.color}">${esc(p.text.text)}</text>`,
+                    `font-size="${num(p.text.sizePx * resolution)}" text-anchor="middle" dominant-baseline="central" fill="${esc(p.text.color)}">${esc(p.text.text)}</text>`,
             );
         }
     }

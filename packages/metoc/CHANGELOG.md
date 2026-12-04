@@ -14,6 +14,11 @@ the npm publish dates — when a version actually became installable.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`metocThumbnailSvg` escapes colors** in the SVG it writes, as it escaped text, so a configured color cannot
+  add markup to a thumbnail a page inserts as HTML. Thumbnails are otherwise unchanged.
+
 ## [0.4.0] — 2026-12-04
 
 Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.0.

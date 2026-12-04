@@ -34,7 +34,7 @@ page.on('console', (m) => m.type() === 'error' && !m.text().startsWith('Failed t
 // The demo must run the source. A dev server that resolves the package names through
 // package.json "exports" serves dist/ instead, and every check below would pass against a build.
 page.on('request', (r) => /^\/(packages\/[^/]+\/)?dist\//.test(new globalThis.URL(r.url()).pathname) && errors.push(`the page loaded the build, not the source: ${r.url()}`));
-page.on('response', (r) => r.status() >= 400 && !r.url().includes('tile.openstreetmap.org') && errors.push(`${r.status()} ${r.url()}`));
+page.on('response', (r) => r.status() >= 400 && new globalThis.URL(r.url()).hostname !== 'tile.openstreetmap.org' && errors.push(`${r.status()} ${r.url()}`));
 
 await page.goto(URL);
 await page.evaluate(() => localStorage.clear());
