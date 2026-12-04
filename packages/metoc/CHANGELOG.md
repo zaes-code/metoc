@@ -16,8 +16,9 @@ the npm publish dates — when a version actually became installable.
 
 ### Fixed
 
-- **`metocThumbnailSvg` escapes colors** in the SVG it writes, as it escaped text, so a configured color cannot
-  add markup to a thumbnail a page inserts as HTML. Thumbnails are otherwise unchanged.
+- **`metocThumbnailSvg` escapes colors and writes its size as numbers** in the SVG, as it escaped text, so a
+  configured color or a size passed from JavaScript cannot add markup to a thumbnail a page inserts as HTML.
+  Thumbnails are otherwise unchanged.
 
 ## [0.4.0] — 2026-12-04
 

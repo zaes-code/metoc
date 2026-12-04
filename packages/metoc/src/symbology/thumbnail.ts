@@ -97,5 +97,7 @@ export function metocThumbnailSvg(name: MetocGraphicName, options: ThumbnailOpti
             );
         }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${parts.join('')}</svg>`;
+    // Written as numbers: a JavaScript caller may pass anything as a size.
+    const [w, h] = [num(Number(width)), num(Number(height))];
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join('')}</svg>`;
 }
