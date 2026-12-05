@@ -14,6 +14,15 @@ the npm publish dates — when a version actually became installable.
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-05
+
+Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.4.
+
+### Fixed
+
+- **A `MetocMapLibre` made while the map's tiles are still loading draws.** It waited for a `style.load` that had
+  already fired and drew nothing; `@zaes/symbology-engine` 0.8.4 installs its layers as soon as the style is loaded.
+
 ## [0.4.1] — 2026-12-04
 
 Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.3.
