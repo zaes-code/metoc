@@ -288,11 +288,48 @@ function renderPreview(f: MetocFeature, box = document.querySelector('#prop-prev
         : metocThumbnailSvg(name, {width: 96, height: 40, scale: 0.62, properties: own});
 }
 
+/** Whether the edit panel is open: Edit (or a double-click) opens it, and it follows the selection. */
+let editing = false;
+
+/** The bar at the bottom of the map: what is selected, its code, its stacking order, Edit and Delete. */
+function renderSelection(f: MetocFeature | undefined): void {
+    $('#selection').hidden = !f;
+    if (!f) return;
+    const p = f.properties.metoc;
+    const s = getMetocSpec(p.name);
+    renderPreview(f, $('#selection-preview'));
+    $('#selection-name').textContent = s.displayName;
+    $('#selection-code').textContent = metocSidc(p.name) ?? (s.source ? `${s.source} · no SIDC` : 'no SIDC');
+}
+
+/** Opens the edit panel on the selected graphic, in Settings' place. */
+function openEditor(): void {
+    if (!interaction.selectedId) return;
+    editing = true;
+    $('#edit').setAttribute('aria-expanded', 'true');
+    setSettingsOpen(false);
+    setHelpOpen(false);
+    renderProperties(true);
+}
+
+function closeEditor(): void {
+    editing = false;
+    $('#edit').setAttribute('aria-expanded', 'false');
+    renderProperties();
+}
+
 function renderProperties(force = false): void {
     const panel = $('#properties');
     const id = interaction.selectedId;
     const f = id ? collection.get(id) : undefined;
+    renderSelection(f);
+    // Nothing selected closes the panel; the next selection waits for Edit again.
     if (!f || !id) {
+        if (editing) flushPendingEdit();
+        editing = false;
+        $('#edit').setAttribute('aria-expanded', 'false');
+    }
+    if (!f || !id || !editing) {
         panel.hidden = true;
         shownId = null;
         return;
@@ -363,7 +400,14 @@ function renderProperties(force = false): void {
     const preview = document.createElement('div');
     preview.id = 'prop-preview';
     preview.className = 'preview';
-    head.append(preview, h);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'icon-only close';
+    close.title = 'Close';
+    close.setAttribute('aria-label', 'Close');
+    close.dataset.icon = 'close';
+    close.addEventListener('click', closeEditor);
+    head.append(preview, h, close);
     renderPreview(f, preview);
     panel.append(head, facts);
 
@@ -645,14 +689,35 @@ window.addEventListener('keydown', (e) => {
 // ── keyboard shortcuts ──────────────────────────────────────────────────────────
 
 const helpPanel = $('#help');
-$('#help-toggle').addEventListener('click', (e) => {
-    helpPanel.hidden = !helpPanel.hidden;
-    (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!helpPanel.hidden));
-});
+function setHelpOpen(open: boolean): void {
+    helpPanel.hidden = !open;
+    $('#help-toggle').setAttribute('aria-expanded', String(open));
+}
+$('#help-toggle').addEventListener('click', () => setHelpOpen(helpPanel.hidden));
 window.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement | null;
     if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))) return;
-    if (e.key === '?') helpPanel.hidden = !helpPanel.hidden;
+    if (e.key === '?') setHelpOpen(helpPanel.hidden);
+});
+
+// ── the selection bar ───────────────────────────────────────────────────────────
+
+$('#edit').addEventListener('click', () => (editing ? closeEditor() : openEditor()));
+$('#selection-delete').addEventListener('click', () => interaction.deleteSelected());
+// The stacking order: one place forward or back; with Shift, to the front or the back.
+for (const [button, one, all] of [['#forward', 'forward', 'front'], ['#backward', 'backward', 'back']] as const) {
+    $(button).addEventListener('click', (e) => {
+        const id = interaction.selectedId;
+        if (!id) return;
+        collection.move(id, (e as MouseEvent).shiftKey ? all : one);
+        history.checkpoint();
+    });
+}
+// A double-click on the selected graphic opens it, as Edit does; not the one that finishes a line.
+let drawingAtDblclick = false;
+$('#map').addEventListener('dblclick', () => (drawingAtDblclick = !!interaction.drawing), true);
+$('#map').addEventListener('dblclick', () => {
+    if (!drawingAtDblclick && interaction.selectedId) openEditor();
 });
 
 $('#draw-finish').addEventListener('click', () => {
@@ -667,6 +732,7 @@ collection.subscribe(() => {
     const f = interaction.selectedId ? collection.get(interaction.selectedId) : undefined;
     if (points && f) points.textContent = String(drawnPoints(f).length);
     if (f) renderPreview(f);
+    if (f) renderPreview(f, $('#selection-preview'));
     // An edit can make or mend a problem (a reshaped area that crosses itself).
     if (f) {
         const problems = validateMetocFeature(f);
@@ -809,10 +875,13 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-theme-choice
 // ── settings ───────────────────────────────────────────────────────────────────
 
 const settingsPanel = $('#settings');
-$('#settings-toggle').addEventListener('click', (e) => {
-    settingsPanel.hidden = !settingsPanel.hidden;
-    (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!settingsPanel.hidden));
-});
+/** Settings and the edit panel take turns at the right: opening one closes the other. */
+function setSettingsOpen(open: boolean): void {
+    settingsPanel.hidden = !open;
+    $('#settings-toggle').setAttribute('aria-expanded', String(open));
+    if (open && editing) closeEditor();
+}
+$('#settings-toggle').addEventListener('click', () => setSettingsOpen(settingsPanel.hidden));
 
 function bindRange(id: string, read: () => number, write: (v: number) => void, format = (v: number) => String(v)): void {
     const input = $<HTMLInputElement>(`#${id}`);

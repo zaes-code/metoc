@@ -127,8 +127,13 @@ function eggGlyph(egg: EggCode): GlyphDef {
     }
     const row = (figures: string[], y: number) => {
         const shown = figures.slice(0, 3);
+        // Columns close up where the oval narrows, so the outer figures stay inside it: the row's
+        // narrowest width over its text height, less half a figure.
+        const reach = Math.min(...[y - TEXT / 2, y + TEXT / 2].map((yy) => RX * Math.sqrt(Math.max(0, 1 - ((yy - CY) / RY) ** 2))));
+        const column = shown.length > 1 ? Math.min(COLUMN, (reach - TEXT * 0.45) / ((shown.length - 1) / 2)) : COLUMN;
         shown.forEach((text, i) => {
-            if (text) parts.push({text, x: CX + (i - (shown.length - 1) / 2) * COLUMN, y, size: TEXT, color: 'black'});
+            // The egg is filled with the halo colour already: a figure's own halo would cut its lines and oval.
+            if (text) parts.push({text, x: CX + (i - (shown.length - 1) / 2) * column, y, size: TEXT, color: 'black', halo: false});
         });
     };
     row([egg.total], ROWS[0]);

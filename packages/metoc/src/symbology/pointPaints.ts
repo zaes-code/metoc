@@ -237,9 +237,12 @@ const stationPlot: Painter = (input) => {
         return spec ? paintGlyph(spec.glyph!, {at: at_, resolution: r, main: colorOf(spec.colors[0]), scale}) : [];
     };
     // Text whose near edge is `edgePx` from the anchor on `side` (-1 left, 1 right), at `dyPx` up.
+    // Without a halo, as the station model prints its figures: the barb's shaft can pass under the
+    // temperature, and a halo there would cut a gap in it (map renderers draw labels above lines).
     const textAt = (value: string, side: -1 | 1, edgePx: number, dyPx: number): Paint => {
         const half = estimateTextWidth(value, sizePx) / 2;
-        return text(at(o, side * (edgePx + half) * r, dyPx * r), value, color, sizePx, true);
+        const t = text(at(o, side * (edgePx + half) * r, dyPx * r), value, color, sizePx, true);
+        return {...t, text: {...t.text!, haloPx: 0}};
     };
 
     const out: Paint[] = [...symbol(p.cloudCover, o, PLOT_SCALE, 'CloudClearSky' as MetocGraphicName), ...barb(input, radiusPx, false)];

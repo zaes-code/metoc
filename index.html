@@ -66,6 +66,7 @@
                     <button type="button" id="draw-cancel" data-icon="close">Cancel</button>
                 </div>
                 <div class="panels">
+                    <section id="properties" class="panel properties" hidden aria-label="Selected graphic"></section>
                     <section id="settings" class="panel settings" hidden aria-label="Settings">
                         <h2>Settings</h2>
                         <label id="theme-label">Appearance</label>
@@ -147,9 +148,17 @@
                         </dl>
                     </section>
                 </div>
-                <!-- The selected graphic, at the bottom right: the top right is the map controls' and the toolbar panels'. -->
-                <div class="panels bottom">
-                    <section id="properties" class="panel properties" hidden aria-label="Selected graphic"></section>
+                <!-- The selected graphic: a bar at the bottom of the map; Edit opens its properties on the right. -->
+                <div id="selection" class="selection" hidden>
+                    <div id="selection-preview" class="selection-preview"></div>
+                    <div class="selection-text">
+                        <strong id="selection-name"></strong>
+                        <span id="selection-code" class="mono"></span>
+                    </div>
+                    <button type="button" id="forward" class="icon-only ghost" data-icon="arrow-up" title="Bring forward (Shift: to the front)" aria-label="Bring forward"></button>
+                    <button type="button" id="backward" class="icon-only ghost" data-icon="arrow-down" title="Send back (Shift: to the back)" aria-label="Send back"></button>
+                    <button type="button" id="edit" class="primary" aria-expanded="false" aria-controls="properties">Edit</button>
+                    <button type="button" id="selection-delete" class="icon-only ghost danger" data-icon="trash" title="Delete (Delete)" aria-label="Delete"></button>
                 </div>
             </main>
         </div>

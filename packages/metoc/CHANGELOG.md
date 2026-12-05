@@ -14,7 +14,60 @@ the npm publish dates — when a version actually became installable.
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-04
+
+Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.3.
+
+### Changed
+
+- **Requires `@zaes/symbology-engine` and `@zaes/symbology-editor` 0.8.3** (was 0.8.0), whose area patterns keep
+  their marks inside the outline and cover the whole area: the S-411 iceberg area, glacier ice and undetermined-code fills no longer put a
+  triangle or question mark across the edge. A `MetocMapLibre` also disposes cleanly: `dispose()` threw while
+  removing its sources, so a page switching from MapLibre to another map stopped with an error.
+- **S-411 follows its 1.1 rule templates where they and its style sheets disagree.** Thin first-year ice is
+  #9bd200 (was #ffd200). Glacier ice is filled with the 3 mm red iceberg triangle, and an undetermined stage of
+  development or concentration with question marks, each on the 10 mm lattice inside the thin sea-ice outline
+  (were a red and a black half-transparent wash). The ice edge, limit of open water and limit of all known ice
+  are drawn with their line styles, a triangle every 10 mm on a 0.4 mm line, in black, red and green (were plain
+  1 mm lines).
+- **S-412 thunderstorm and restricted-visibility warnings take the specification's sample colours:** a dark red
+  (#a61c00) and a dark grey (#434343) outline over the same colour at half opacity (were brown #965a28 at half
+  opacity, and #787864 at 30 %). The 4 to 6 m and 9 to 14 m wave warnings fill with the colour profile's second WXLBL and WXSTB
+  entries, #b4d2eb and #789bcd (were #add8e6 and #4682b4).
+- **Icing, Fog and Dust or Sand areas are drawn in their own drawings' colours:** 189, 154, 56; 255, 255, 0; and
+  165, 121, 82. The point symbols of the same families keep the palette's yellow and brown.
+- **A sounding sets its decimal small and low**, as a chart does: 6.3 is a 6 with a small 3 at its foot, both
+  sloped and in a regular weight. A value with no decimal is written as entered. The placeholder is 6.3.
+- **An Area2 row that 2525E prints as a solid fill keeps its own opacity when filled** (Island, Foreshore, the
+  MIW bottom types and others), not the 0.35 of an operator's fill.
+
 ### Fixed
+
+- **Picker thumbnails draw as the map does.** Dashed and dotted strokes are butt-capped, so dots stay apart;
+  text keeps its glyph's font, weight and slant (the bottom-character abbreviations are italic serif); a graphic
+  drawn only in white sits on a grey ground.
+- **A scalloped outline has no hook at a concave corner** (marginal visual flight rules and the other scalloped
+  areas), on the map and in the thumbnail: neighbouring arcs are trimmed where they cross.
+- **Symbols redrawn from their 2525E drawings:** turbulence chevrons and icing bars with clear gaps; heavy ice
+  pellets apart; the snow-cover arrows as a thin shaft with a filled head clear of the base, and the asterisk
+  clear of the diagonal; inversion's bar apart from its stem; the glaze and predominantly-ice waves as mostly flat
+  lines; freezing-drizzle commas at the drawing's size; the dust arrow's shafts stopping at its head; narrower
+  shower triangles; the hail triangle clear of the bolt; ice divergence's shafts at convergence's weight; the
+  tide gauge's SS; and the bottom-character abbreviations in a regular weight.
+- **Text no longer cuts its own symbol's lines.** The S of thick loose dust and the egg code's figures (whose
+  bottom row now fits inside the oval) are drawn without a halo over their own strokes, and the stage-of-melt
+  code sits below the curve, clear of it.
+- **Lines, dots and fills as drawn:** beach-slope dots and outlines in light (192) and dark (128) grey; the depth
+  area's blue edge as wide as its pale band; bolder dotted outlines (submerged crib, underwater danger,
+  discoloured water, perches and stakes); larger oil and gas rig field dots; ice leads as two butt-capped rails
+  with an open channel; the limits of visual observation's ovals apart; and the ice island's hatching kept
+  inside its hexagon.
+
+- **A long depth curve or depth contour at street zoom writes its depth only near the view.** Its labels were
+  laid along the whole line: one 10,000 km curve at 0.02 m/px took 4.8 s and 4.35 million marks, almost all off
+  screen. On screen nothing changes.
+- **Dot fills cover the whole area** (beach slope, oil and gas rig field and the other dotted areas): past the
+  engine's cap the top rows were left bare.
 
 - **`metocThumbnailSvg` escapes colors and writes its size as numbers** in the SVG, as it escaped text, so a
   configured color or a size passed from JavaScript cannot add markup to a thumbnail a page inserts as HTML.

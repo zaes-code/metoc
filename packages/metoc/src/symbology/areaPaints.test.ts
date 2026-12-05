@@ -37,9 +37,11 @@ describe('outlines (Table M-II)', () => {
         expect(color(N.InstrumentFlightRule).stroke!.color).toBe(DEFAULT_METOC_PALETTE.warm);
         expect(color(N.MarginalVisualFlightRule).stroke!.color).toBe(DEFAULT_METOC_PALETTE.cold);
         expect(color(N.Turbulence).fill!.color).toBe(DEFAULT_METOC_PALETTE.cold);
-        expect(color(N.Icing).stroke!.color).toBe(DEFAULT_METOC_PALETTE.brown);
+        // Icing, fog and dust print no RGB: their drawings' colours (R-029).
+        expect(color(N.Icing).stroke!.color).toBe('rgb(189, 154, 56)');
         expect(color(N.LiquidPrecipitation).stroke!.color).toBe(DEFAULT_METOC_PALETTE.green);
-        expect(color(N.Fog).stroke!.color).toBe(DEFAULT_METOC_PALETTE.yellow);
+        expect(color(N.Fog).stroke!.color).toBe('rgb(255, 255, 0)');
+        expect(color(N.DustOrSand).stroke!.color).toBe('rgb(165, 121, 82)');
     });
 
     it('dash-dots the convective precipitation and thunderstorm areas', () => {
@@ -89,7 +91,7 @@ describe('outlines (Table M-II)', () => {
         expect(of(paint(N.OperatorDefinedFreeformArea), 'line')[0].stroke!.dashPx).toBeUndefined();
         const dashed = of(paint(N.OperatorDefinedFreeformArea, {dashed: true, color: '#00ff00'}), 'line')[0];
         expect(dashed.stroke).toMatchObject({color: '#00ff00', dashPx: [10, 6]});
-        expect(of(paint(N.Fog, {color: '#00ff00'}), 'line')[0].stroke!.color).toBe(DEFAULT_METOC_PALETTE.yellow);
+        expect(of(paint(N.Fog, {color: '#00ff00'}), 'line')[0].stroke!.color).toBe('rgb(255, 255, 0)');
     });
 });
 

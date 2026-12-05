@@ -52,6 +52,59 @@ function areaColor(input: PainterInput, role: MetocColor = input.spec.colors[0])
 /** The ring as a closed polyline. */
 const ringOf = (w: PathWalker): P[] => w.slice(0, w.length);
 
+/**
+ * A half-circle over the chord between the path's points at `from` and `to`, bulging to `side`.
+ * Unlike the engine's `arcOver`, which builds it on the tangent at the stretch's middle, its ends
+ * are the path's own points, so neighbouring scallops meet exactly on a bend or at a corner instead
+ * of being joined by a short stroke pointing into the area.
+ */
+function scallopOver(w: PathWalker, from: number, to: number, side: number, steps = 10): P[] {
+    const a = w.at(from).point;
+    const b = w.at(to).point;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len === 0) return arcOver(w, from, to, side, steps);
+    const dir: P = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    const mid: P = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const r = len / 2;
+    const out: P[] = [];
+    for (let i = 0; i <= steps; i++) {
+        const phi = (Math.PI * i) / steps;
+        out.push(offset(mid, dir, -r * Math.cos(phi), side * r * Math.sin(phi)));
+    }
+    return out;
+}
+
+/** Where segments p1-p2 and p3-p4 cross, if they do. */
+function segmentCrossing(p1: P, p2: P, p3: P, p4: P): P | undefined {
+    const d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0]);
+    if (d === 0) return undefined;
+    const t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d;
+    const u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d;
+    if (t < 0 || t > 1 || u < 0 || u > 1) return undefined;
+    return [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])];
+}
+
+/**
+ * Where the end of scallop `a` crosses the start of scallop `b`, cut both there (in place), so they
+ * meet in a cusp instead of crossing into the area. Only each arc's outer half is searched, where
+ * neighbours can meet.
+ */
+function trimAtCrossing(a: P[], b: P[]): void {
+    const half = Math.floor(a.length / 2);
+    const end = a[a.length - 1];
+    const eps = 1e-9 * (Math.abs(end[0]) + Math.abs(end[1]) + 1);
+    for (let i = a.length - 2; i >= half; i--) {
+        for (let j = 0; j < Math.min(half, b.length - 1); j++) {
+            const x = segmentCrossing(a[i], a[i + 1], b[j], b[j + 1]);
+            // Touching at the shared end point is the normal meeting, not a crossing.
+            if (!x || Math.hypot(x[0] - end[0], x[1] - end[1]) <= eps) continue;
+            a.splice(i + 1, a.length - i - 1, x);
+            b.splice(0, j + 1, x);
+            return;
+        }
+    }
+}
+
 /** The smaller side of the ring's bounding box, in pixels: the size labels are measured against. */
 function areaSizePx(ring: readonly P[], res: number): number {
     const [x0, y0, x1, y1] = boundsOf(ring);
@@ -109,8 +162,14 @@ function outline(input: PainterInput, style: OutlineStyle, color: string, gaps: 
             // One run of scallops per stretch near the view (the whole ring with no view).
             const out: Paint[] = [];
             for (const [lo, hi] of visibleSlots(input.spans ?? null, slots.count, slots.spacing, 0.5, slots.spacing)) {
+                const arcs: P[][] = [];
+                for (let i = lo; i <= hi; i++) arcs.push(scallopOver(w, i * slots.spacing, (i + 1) * slots.spacing, side));
+                // On a bend into the area neighbouring scallops cross before they reach the line: meet them where they cross.
+                for (let i = 0; i + 1 < arcs.length; i++) trimAtCrossing(arcs[i], arcs[i + 1]);
+                // Whole ring: the last scallop meets the first.
+                if (lo === 0 && hi === slots.count - 1 && arcs.length > 2) trimAtCrossing(arcs[arcs.length - 1], arcs[0]);
                 const pts: P[] = [];
-                for (let i = lo; i <= hi; i++) pushAll(pts, arcOver(w, i * slots.spacing, (i + 1) * slots.spacing, side).slice(i === lo ? 0 : 1));
+                for (const [k, arc] of arcs.entries()) pushAll(pts, arc.slice(k === 0 ? 0 : 1));
                 out.push(lineMark(pts));
             }
             return out;

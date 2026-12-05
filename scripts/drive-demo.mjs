@@ -97,7 +97,7 @@ for (const engine of flat) {
     await page.click('.tile[data-graphic="ColdFront"]');
     const box = await page.locator('#map').boundingBox();
     const at = (fx, fy) => [box.x + box.width * fx, box.y + box.height * fy];
-    // The first point stays clear of the properties panel, which covers the map's top-right corner.
+    // The first point stays clear of the edit panel, which covers the map's right side.
     for (const [fx, fy] of [
         [0.62, 0.4],
         [0.5, 0.5],
@@ -122,6 +122,13 @@ for (const engine of flat) {
     const after = await page.evaluate(() => window.__metoc.collection.list()[0].geometry.coordinates);
     check(after.length === 3 && after[0][1] > before[1], 'dragging the first handle moves that point north');
 
+    // The selection bar names it; Edit opens its properties at the right, and closes Settings.
+    await page.click('#settings-toggle');
+    const bar = await page.evaluate(() => ({shown: !document.querySelector('#selection').hidden, name: document.querySelector('#selection-name').textContent, panel: !document.querySelector('#properties').hidden}));
+    check(bar.shown && bar.name === 'Cold Front' && !bar.panel, `the selection bar shows the cold front, the edit panel waits for Edit (${JSON.stringify(bar)})`);
+    await page.click('#edit');
+    const opened = await page.evaluate(() => ({panel: !document.querySelector('#properties').hidden, settings: !document.querySelector('#settings').hidden}));
+    check(opened.panel && !opened.settings, `Edit opens the edit panel and closes Settings (${JSON.stringify(opened)})`);
     await page.click('#properties button:has-text("Flip side")');
     const flipped = await page.evaluate(() => window.__metoc.collection.list()[0].geometry.coordinates);
     check(JSON.stringify(flipped) === JSON.stringify([...after].reverse()), 'Flip side reverses the points');
@@ -145,6 +152,7 @@ for (const engine of flat) {
         return {type: f?.geometry.type, ring: f?.geometry.coordinates?.[0]?.length};
     });
     check(area.type === 'Polygon' && area.ring === 5, `draws a wind area from four clicks as a closed Polygon (${JSON.stringify(area)})`);
+    await page.click('#edit');
     const offered = await page.evaluate(() => ({
         value: !!document.querySelector('#prop-value'),
         dtg: !!document.querySelector('#prop-dtg'),
@@ -198,6 +206,7 @@ for (const engine of flat) {
     await page.waitForTimeout(200);
     const high = await page.evaluate(() => window.__metoc.collection.list()[0]?.geometry.type);
     check(high === 'Point', `one click places a high-pressure centre (${high})`);
+    await page.click('#edit');
     // The panel shows the graphic, one size for every graphic, and marks the size chosen.
     await page.click('#properties button:has-text("Large")');
     await page.waitForTimeout(150);
@@ -219,6 +228,7 @@ for (const engine of flat) {
     await page.waitForTimeout(200);
     const barb = await page.evaluate(() => window.__metoc.collection.list().find((f) => f.properties.metoc.name === 'WindBarb')?.properties.metoc);
     check(barb && Math.abs(barb.windDirection - 270) <= 2, `two clicks draw a wind barb from the west (${JSON.stringify(barb)})`);
+    if ((await page.getAttribute('#edit', 'aria-expanded')) !== 'true') await page.click('#edit');
     const windFields = await page.evaluate(() => !!document.querySelector('#prop-wind-dir') && !!document.querySelector('#prop-wind-speed'));
     check(windFields, 'the panel offers wind direction and speed');
     await page.fill('#prop-wind-speed', '65');
@@ -231,6 +241,7 @@ for (const engine of flat) {
     await page.mouse.move(...at(0.55, 0.6), {steps: 3});
     await page.mouse.click(...at(0.55, 0.6));
     await page.waitForTimeout(200);
+    if ((await page.getAttribute('#edit', 'aria-expanded')) !== 'true') await page.click('#edit');
     await page.fill('#prop-temp', '24');
     await page.fill('#prop-dew', '18');
     await page.fill('#prop-pressure', '1013.2');

@@ -1,0 +1,2350 @@
+{
+ "LowPressureCenter": {
+  "page": 641,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "CycloneCenter": {
+  "page": 641,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "TropopauseLow": {
+  "page": 641,
+  "color": "Black",
+  "rgb": []
+ },
+ "HighPressureCenter": {
+  "page": 641,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "AnticycloneCenter": {
+  "page": 642,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TropopauseHigh": {
+  "page": 642,
+  "color": "Black",
+  "rgb": []
+ },
+ "ColdFront": {
+  "page": 642,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "UpperColdFront": {
+  "page": 643,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "ColdFrontogenesis": {
+  "page": 643,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "ColdFrontolysis": {
+  "page": 643,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "WarmFront": {
+  "page": 643,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "UpperWarmFront": {
+  "page": 644,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "WarmFrontogenesis": {
+  "page": 644,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "WarmFrontolysis": {
+  "page": 644,
+  "color": "Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "OccludedFront": {
+  "page": 645,
+  "color": "Purple (RGB 111,49,152)",
+  "rgb": [
+   [
+    111,
+    49,
+    152
+   ]
+  ]
+ },
+ "UpperOccludedFront": {
+  "page": 645,
+  "color": "Purple (RGB 111,49,152)",
+  "rgb": [
+   [
+    111,
+    49,
+    152
+   ]
+  ]
+ },
+ "OccludedFrontolysis": {
+  "page": 645,
+  "color": "Purple (RGB 111,49,152)",
+  "rgb": [
+   [
+    111,
+    49,
+    152
+   ]
+  ]
+ },
+ "StationaryFront": {
+  "page": 646,
+  "color": "Alternate Red (RGB 255,0,0) & Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "UpperStationaryFront": {
+  "page": 646,
+  "color": "Alternate Red (RGB 255,0,0) & Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "StationaryFrontogenesis": {
+  "page": 646,
+  "color": "Alternate Red (RGB 255,0,0) & Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "StationaryFrontolysis": {
+  "page": 647,
+  "color": "Alternate Red (RGB 255,0,0) & Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TroughAxis": {
+  "page": 647,
+  "color": "Black",
+  "rgb": []
+ },
+ "Trough": {
+  "page": 647,
+  "color": "Black",
+  "rgb": []
+ },
+ "RidgeAxis": {
+  "page": 648,
+  "color": "Black",
+  "rgb": []
+ },
+ "SevereSquallLine": {
+  "page": 648,
+  "color": "Black",
+  "rgb": []
+ },
+ "InstabilityLine": {
+  "page": 648,
+  "color": "Black",
+  "rgb": []
+ },
+ "ShearLine": {
+  "page": 648,
+  "color": "Black",
+  "rgb": []
+ },
+ "InterTropicalConvergenceZone": {
+  "page": 649,
+  "color": "Orange (RGB 255,128,0)",
+  "rgb": [
+   [
+    255,
+    128,
+    0
+   ]
+  ]
+ },
+ "ConvergenceLine": {
+  "page": 649,
+  "color": "Orange (RGB 255,128,0)",
+  "rgb": [
+   [
+    255,
+    128,
+    0
+   ]
+  ]
+ },
+ "InterTropicalDiscontinuity": {
+  "page": 649,
+  "color": "Alternate Red (RGB 255,0,0) and Green (RGB 13,223,39)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ],
+   [
+    13,
+    223,
+    39
+   ]
+  ]
+ },
+ "CalmWinds": {
+  "page": 656,
+  "color": "Black",
+  "rgb": []
+ },
+ "JetStream": {
+  "page": 656,
+  "color": "Red or Black",
+  "rgb": []
+ },
+ "StreamLine": {
+  "page": 656,
+  "color": "Operator Defined",
+  "rgb": []
+ },
+ "IsobarSurface": {
+  "page": 680,
+  "color": "Black",
+  "rgb": []
+ },
+ "ContourUpperAir": {
+  "page": 681,
+  "color": "Black",
+  "rgb": []
+ },
+ "Isotherm": {
+  "page": 681,
+  "color": "Red",
+  "rgb": []
+ },
+ "Isotach": {
+  "page": 681,
+  "color": "Purple",
+  "rgb": []
+ },
+ "Isodrosotherm": {
+  "page": 681,
+  "color": "Green",
+  "rgb": []
+ },
+ "Thickness": {
+  "page": 681,
+  "color": "Red",
+  "rgb": []
+ },
+ "OperatorDefinedFreeformLine": {
+  "page": 682,
+  "color": "Operator Defined",
+  "rgb": []
+ },
+ "TropicalStormWindArea": {
+  "page": 676,
+  "color": "Red/Purple/Black Red - Outermost Area of Winds = 34 Knots Purple - Second Area of Winds = 50 Knots [=64 Knots Atlantic Only] Red or Black - Innermost Area of Winds = 100 Knots",
+  "rgb": []
+ },
+ "InstrumentFlightRule": {
+  "page": 677,
+  "color": "Red",
+  "rgb": []
+ },
+ "MarginalVisualFlightRule": {
+  "page": 678,
+  "color": "Blue",
+  "rgb": []
+ },
+ "Turbulence": {
+  "page": 678,
+  "color": "Blue",
+  "rgb": []
+ },
+ "Icing": {
+  "page": 678,
+  "color": "Brown",
+  "rgb": []
+ },
+ "LiquidPrecipitation": {
+  "page": 678,
+  "color": "Green",
+  "rgb": []
+ },
+ "ConvectivePrecipitation": {
+  "page": 679,
+  "color": "Green",
+  "rgb": []
+ },
+ "FreezingPrecipitation": {
+  "page": 679,
+  "color": "Red",
+  "rgb": []
+ },
+ "Thunderstorm": {
+  "page": 679,
+  "color": "Red",
+  "rgb": []
+ },
+ "Fog": {
+  "page": 679,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "DustOrSand": {
+  "page": 680,
+  "color": "Brown",
+  "rgb": []
+ },
+ "OperatorDefinedFreeformArea": {
+  "page": 680,
+  "color": "Operator Defined",
+  "rgb": []
+ },
+ "PressureRiseThenFallHigher": {
+  "page": 650,
+  "color": "Black/Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "PressureRiseThenSteady": {
+  "page": 650,
+  "color": "Black/Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "PressureRise": {
+  "page": 650,
+  "color": "Black/Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "PressureRiseThenRiseHigher": {
+  "page": 650,
+  "color": "Black/Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "PressureSteady": {
+  "page": 651,
+  "color": "Black",
+  "rgb": []
+ },
+ "PressureFallThenRiseLower": {
+  "page": 651,
+  "color": "Black/Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "PressureFallThenSteady": {
+  "page": 651,
+  "color": "Black/Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "PressureFall": {
+  "page": 651,
+  "color": "Black/Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "PressureRiseThenFallLower": {
+  "page": 652,
+  "color": "Black/Red (RGB 255,0,0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "TurbulenceLight": {
+  "page": 652,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TurbulenceModerate": {
+  "page": 652,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TurbulenceSevere": {
+  "page": 652,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TurbulenceExtreme": {
+  "page": 653,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "TurbulenceMountainWaves": {
+  "page": 653,
+  "color": "Blue (RGB 0,0,255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "IcingClearLight": {
+  "page": 653,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingRimeLight": {
+  "page": 654,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingMixedLight": {
+  "page": 655,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingClearModerate": {
+  "page": 654,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingRimeModerate": {
+  "page": 654,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingMixedModerate": {
+  "page": 655,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingClearSevere": {
+  "page": 654,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingRimeSevere": {
+  "page": 655,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "IcingMixedSevere": {
+  "page": 655,
+  "color": "Brown (RGB 124,96,13)",
+  "rgb": [
+   [
+    124,
+    96,
+    13
+   ]
+  ]
+ },
+ "CloudClearSky": {
+  "page": 657,
+  "color": "Black",
+  "rgb": []
+ },
+ "CloudFew": {
+  "page": 657,
+  "color": "Black",
+  "rgb": []
+ },
+ "CloudScattered": {
+  "page": 657,
+  "color": "Black",
+  "rgb": []
+ },
+ "CloudBroken": {
+  "page": 657,
+  "color": "Black",
+  "rgb": []
+ },
+ "CloudOvercast": {
+  "page": 658,
+  "color": "Black",
+  "rgb": []
+ },
+ "CloudSkyObscured": {
+  "page": 658,
+  "color": "Black",
+  "rgb": []
+ },
+ "RainIntermittentLight": {
+  "page": 658,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainContinuousLight": {
+  "page": 659,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainIntermittentModerate": {
+  "page": 659,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainContinuousModerate": {
+  "page": 659,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainIntermittentHeavy": {
+  "page": 659,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainContinuousHeavy": {
+  "page": 660,
+  "color": "Green",
+  "rgb": []
+ },
+ "FreezingRainLight": {
+  "page": 660,
+  "color": "Red",
+  "rgb": []
+ },
+ "FreezingRainModerateHeavy": {
+  "page": 660,
+  "color": "Red",
+  "rgb": []
+ },
+ "RainShowersLight": {
+  "page": 661,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainShowersModerateHeavy": {
+  "page": 661,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainShowersTorrential": {
+  "page": 661,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleIntermittentLight": {
+  "page": 661,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleContinuousLight": {
+  "page": 662,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleIntermittentModerate": {
+  "page": 662,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleContinuousModerate": {
+  "page": 662,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleIntermittentHeavy": {
+  "page": 662,
+  "color": "Green",
+  "rgb": []
+ },
+ "DrizzleContinuousHeavy": {
+  "page": 663,
+  "color": "Green",
+  "rgb": []
+ },
+ "FreezingDrizzleLight": {
+  "page": 663,
+  "color": "Red",
+  "rgb": []
+ },
+ "FreezingDrizzleModerateHeavy": {
+  "page": 663,
+  "color": "Red",
+  "rgb": []
+ },
+ "RainOrDrizzleAndSnowLight": {
+  "page": 664,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainOrDrizzleAndSnowModerateHeavy": {
+  "page": 664,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainAndSnowShowersLight": {
+  "page": 664,
+  "color": "Green",
+  "rgb": []
+ },
+ "RainAndSnowShowersModerateHeavy": {
+  "page": 664,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowIntermittentLight": {
+  "page": 665,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowContinuousLight": {
+  "page": 665,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowIntermittentModerate": {
+  "page": 665,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowContinuousModerate": {
+  "page": 665,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowIntermittentHeavy": {
+  "page": 666,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowContinuousHeavy": {
+  "page": 666,
+  "color": "Green",
+  "rgb": []
+ },
+ "BlowingSnowLightModerate": {
+  "page": 666,
+  "color": "Green",
+  "rgb": []
+ },
+ "BlowingSnowHeavy": {
+  "page": 666,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowGrains": {
+  "page": 667,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowShowersLight": {
+  "page": 667,
+  "color": "Green",
+  "rgb": []
+ },
+ "SnowShowersModerateHeavy": {
+  "page": 667,
+  "color": "Green",
+  "rgb": []
+ },
+ "HailLight": {
+  "page": 668,
+  "color": "Red",
+  "rgb": []
+ },
+ "HailModerateHeavy": {
+  "page": 668,
+  "color": "Red",
+  "rgb": []
+ },
+ "IceCrystals": {
+  "page": 668,
+  "color": "Red",
+  "rgb": []
+ },
+ "IcePelletsLight": {
+  "page": 668,
+  "color": "Red",
+  "rgb": []
+ },
+ "IcePelletsModerate": {
+  "page": 669,
+  "color": "Red",
+  "rgb": []
+ },
+ "IcePelletsHeavy": {
+  "page": 669,
+  "color": "Red",
+  "rgb": []
+ },
+ "Inversion": {
+  "page": 669,
+  "color": "Black",
+  "rgb": []
+ },
+ "ThunderstormNoPrecipitation": {
+  "page": 669,
+  "color": "Red",
+  "rgb": []
+ },
+ "ThunderstormLightModerateRainSnow": {
+  "page": 670,
+  "color": "Red",
+  "rgb": []
+ },
+ "ThunderstormHeavyRainSnow": {
+  "page": 670,
+  "color": "Red",
+  "rgb": []
+ },
+ "ThunderstormLightModerateHail": {
+  "page": 670,
+  "color": "Red",
+  "rgb": []
+ },
+ "ThunderstormHeavyHail": {
+  "page": 670,
+  "color": "Red",
+  "rgb": []
+ },
+ "FunnelCloud": {
+  "page": 671,
+  "color": "Red",
+  "rgb": []
+ },
+ "Squall": {
+  "page": 671,
+  "color": "Red",
+  "rgb": []
+ },
+ "Lightning": {
+  "page": 671,
+  "color": "Red",
+  "rgb": []
+ },
+ "FogShallowPatches": {
+  "page": 671,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "FogShallowContinuous": {
+  "page": 672,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "FogPatchy": {
+  "page": 672,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "FogSkyVisible": {
+  "page": 672,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "FogSkyObscured": {
+  "page": 672,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "FreezingFogSkyVisible": {
+  "page": 673,
+  "color": "Red",
+  "rgb": []
+ },
+ "FreezingFogSkyObscured": {
+  "page": 673,
+  "color": "Red",
+  "rgb": []
+ },
+ "Mist": {
+  "page": 673,
+  "color": "Yellow",
+  "rgb": []
+ },
+ "Smoke": {
+  "page": 673,
+  "color": "Brown",
+  "rgb": []
+ },
+ "Haze": {
+  "page": 674,
+  "color": "Brown",
+  "rgb": []
+ },
+ "DustOrSandLightModerate": {
+  "page": 674,
+  "color": "Brown",
+  "rgb": []
+ },
+ "DustOrSandSevere": {
+  "page": 674,
+  "color": "Brown",
+  "rgb": []
+ },
+ "DustDevil": {
+  "page": 674,
+  "color": "Brown",
+  "rgb": []
+ },
+ "BlowingDustOrSand": {
+  "page": 675,
+  "color": "Brown",
+  "rgb": []
+ },
+ "TropicalDepression": {
+  "page": 675,
+  "color": "Red, Purple or Black",
+  "rgb": []
+ },
+ "TropicalStorm": {
+  "page": 675,
+  "color": "Red, Purple or Black",
+  "rgb": []
+ },
+ "HurricaneTyphoon": {
+  "page": 675,
+  "color": "Red, Purple or Black",
+  "rgb": []
+ },
+ "VolcanicEruption": {
+  "page": 676,
+  "color": "Black",
+  "rgb": []
+ },
+ "VolcanicAsh": {
+  "page": 676,
+  "color": "Black or Brown",
+  "rgb": []
+ },
+ "TropopauseLevel": {
+  "page": 677,
+  "color": "Black",
+  "rgb": []
+ },
+ "FreezingLevel": {
+  "page": 677,
+  "color": "Black",
+  "rgb": []
+ },
+ "PrecipitationUnknown": {
+  "page": 677,
+  "color": "Green",
+  "rgb": []
+ },
+ "GroundDry": {
+  "page": 682,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundMoist": {
+  "page": 682,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundWet": {
+  "page": 683,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundFlooded": {
+  "page": 683,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundFrozen": {
+  "page": 683,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundGlaze": {
+  "page": 683,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundLooseDustNotCovering": {
+  "page": 684,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundThinLooseDust": {
+  "page": 684,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundThickLooseDust": {
+  "page": 684,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundExtremelyDry": {
+  "page": 684,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundPredominantlyIce": {
+  "page": 685,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundCompactSnowLessHalf": {
+  "page": 685,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundCompactSnowAtLeastHalf": {
+  "page": 685,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundCompactSnowEven": {
+  "page": 686,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundCompactSnowUneven": {
+  "page": 686,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundLooseSnowLessHalf": {
+  "page": 686,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundLooseSnowAtLeastHalf": {
+  "page": 686,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundLooseSnowEven": {
+  "page": 687,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundLooseSnowUneven": {
+  "page": 687,
+  "color": "Black",
+  "rgb": []
+ },
+ "GroundSnowDeepDrifts": {
+  "page": 687,
+  "color": "Black",
+  "rgb": []
+ },
+ "ManyIcebergs": {
+  "page": 688,
+  "color": "Black",
+  "rgb": []
+ },
+ "IcebergBeltsStrips": {
+  "page": 688,
+  "color": "Black",
+  "rgb": []
+ },
+ "IcebergGeneral": {
+  "page": 688,
+  "color": "Black",
+  "rgb": []
+ },
+ "ManyIcebergsGeneral": {
+  "page": 689,
+  "color": "Black",
+  "rgb": []
+ },
+ "BergyBit": {
+  "page": 689,
+  "color": "Black",
+  "rgb": []
+ },
+ "ManyBergyBits": {
+  "page": 689,
+  "color": "Black",
+  "rgb": []
+ },
+ "Growler": {
+  "page": 689,
+  "color": "Black",
+  "rgb": []
+ },
+ "ManyGrowlers": {
+  "page": 690,
+  "color": "Black",
+  "rgb": []
+ },
+ "Floeberg": {
+  "page": 690,
+  "color": "Black Top with White Bottom",
+  "rgb": []
+ },
+ "IceIsland": {
+  "page": 690,
+  "color": "White Hexagon/Black Hatches",
+  "rgb": []
+ },
+ "BergyWater": {
+  "page": 690,
+  "color": "Black",
+  "rgb": []
+ },
+ "WaterWithRadarTargets": {
+  "page": 691,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceFree": {
+  "page": 691,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceConvergence": {
+  "page": 691,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceDivergence": {
+  "page": 691,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceShearing": {
+  "page": 692,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceDrift": {
+  "page": 692,
+  "color": "Black",
+  "rgb": []
+ },
+ "SeaIce": {
+  "page": 692,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceThicknessObserved": {
+  "page": 692,
+  "color": "Box with Black Outline",
+  "rgb": []
+ },
+ "IceThicknessEstimated": {
+  "page": 693,
+  "color": "Box with Black Dashed Line",
+  "rgb": []
+ },
+ "MeltPuddles": {
+  "page": 693,
+  "color": "Black",
+  "rgb": []
+ },
+ "SnowCover": {
+  "page": 696,
+  "color": "Black",
+  "rgb": []
+ },
+ "Sastrugi": {
+  "page": 696,
+  "color": "Black",
+  "rgb": []
+ },
+ "RidgesHummocks": {
+  "page": 696,
+  "color": "Black",
+  "rgb": []
+ },
+ "Rafting": {
+  "page": 696,
+  "color": "Black",
+  "rgb": []
+ },
+ "JammedBrashBarrier": {
+  "page": 697,
+  "color": "Black",
+  "rgb": []
+ },
+ "Soundings": {
+  "page": 697,
+  "color": "Gray",
+  "rgb": []
+ },
+ "BerthsOnshore": {
+  "page": 700,
+  "color": "Magenta Small Circle",
+  "rgb": []
+ },
+ "BerthsAnchor": {
+  "page": 700,
+  "color": "Magenta Anchor W/ Small Circle",
+  "rgb": []
+ },
+ "AnchoragePoint": {
+  "page": 701,
+  "color": "Magenta Anchor",
+  "rgb": []
+ },
+ "CallInPoint": {
+  "page": 702,
+  "color": "Magenta Circle W/ Two Cones",
+  "rgb": []
+ },
+ "FishingHarbor": {
+  "page": 702,
+  "color": "Magenta Fish W/Arcs Above and Below",
+  "rgb": []
+ },
+ "FishWeirs": {
+  "page": 702,
+  "color": "Gray Fish Inside Net",
+  "rgb": []
+ },
+ "FishStakes": {
+  "page": 703,
+  "color": "Gray L Style: Repeating Pattern of Gray L’s",
+  "rgb": []
+ },
+ "LandingPlace": {
+  "page": 704,
+  "color": "Magenta Yacht Inside Circle",
+  "rgb": []
+ },
+ "OffshoreLoadingPoint": {
+  "page": 704,
+  "color": "Black Installation Buoy",
+  "rgb": []
+ },
+ "LandingRing": {
+  "page": 705,
+  "color": "Dark Brown Filled Square W/ Black Outline",
+  "rgb": []
+ },
+ "FerryCrossing": {
+  "page": 706,
+  "color": "Magenta Dashed Line W/ Boat Symbol",
+  "rgb": []
+ },
+ "CableFerryCrossing": {
+  "page": 706,
+  "color": "Black Black Dashed Line W/ Boat Symbol",
+  "rgb": []
+ },
+ "Dolphin": {
+  "page": 706,
+  "color": "Dark Brown Filled Square W/ Black Outline",
+  "rgb": []
+ },
+ "Beacon": {
+  "page": 708,
+  "color": "Black Beacon/Buoy Base",
+  "rgb": []
+ },
+ "BuoyDefault": {
+  "page": 708,
+  "color": "Black/Magenta",
+  "rgb": []
+ },
+ "Marker": {
+  "page": 708,
+  "color": "Magenta",
+  "rgb": []
+ },
+ "PerchesStakesPoint": {
+  "page": 708,
+  "color": "Black Small Circle",
+  "rgb": []
+ },
+ "NavigationLight": {
+  "page": 709,
+  "color": "Magenta Flare",
+  "rgb": []
+ },
+ "LightVessel": {
+  "page": 709,
+  "color": "Black Light Vessel",
+  "rgb": []
+ },
+ "Lighthouse": {
+  "page": 710,
+  "color": "Black Lighthouse Symbol",
+  "rgb": []
+ },
+ "RockSubmerged": {
+  "page": 710,
+  "color": "Blue/Black Black Cross In Blue Solid Circle W/ Black Dotted Outline",
+  "rgb": []
+ },
+ "RockAwashed": {
+  "page": 710,
+  "color": "Black 6 Point Asterisk",
+  "rgb": []
+ },
+ "FoulGroundPoint": {
+  "page": 711,
+  "color": "Gray Pound (#) Symbol",
+  "rgb": []
+ },
+ "KelpPoint": {
+  "page": 711,
+  "color": "Gray Kelp Symbol",
+  "rgb": []
+ },
+ "SnagsStumps": {
+  "page": 712,
+  "color": "Blue Oval W/ Black Dotted Outline",
+  "rgb": []
+ },
+ "WreckUncovers": {
+  "page": 712,
+  "color": "Gray Wreck Symbol",
+  "rgb": []
+ },
+ "WreckSubmerged": {
+  "page": 712,
+  "color": "Black Horizontal Bar W/ 3 Ticks In Blue Solid Oval W/ Black Dotted Outline",
+  "rgb": []
+ },
+ "EddiesOverfalls": {
+  "page": 713,
+  "color": "Gray",
+  "rgb": []
+ },
+ "BottomSand": {
+  "page": 714,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomMud": {
+  "page": 714,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomClay": {
+  "page": 714,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomSilt": {
+  "page": 714,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomStones": {
+  "page": 715,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomGravel": {
+  "page": 715,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomPebbles": {
+  "page": 715,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomCobbles": {
+  "page": 715,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomRock": {
+  "page": 716,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomCoral": {
+  "page": 716,
+  "color": "Black",
+  "rgb": []
+ },
+ "BottomShell": {
+  "page": 716,
+  "color": "Black",
+  "rgb": []
+ },
+ "QualifyingFine": {
+  "page": 716,
+  "color": "Black",
+  "rgb": []
+ },
+ "QualifyingMedium": {
+  "page": 717,
+  "color": "Black",
+  "rgb": []
+ },
+ "QualifyingCoarse": {
+  "page": 717,
+  "color": "Black",
+  "rgb": []
+ },
+ "WaterTurbulence": {
+  "page": 717,
+  "color": "Gray Wavy Line",
+  "rgb": []
+ },
+ "TideDataPoint": {
+  "page": 718,
+  "color": "Gray Diamond",
+  "rgb": []
+ },
+ "TideGauge": {
+  "page": 718,
+  "color": "Brown with Magenta",
+  "rgb": []
+ },
+ "Ford": {
+  "page": 734,
+  "color": "Black Symbol",
+  "rgb": []
+ },
+ "Lock": {
+  "page": 734,
+  "color": "Black Symbol",
+  "rgb": []
+ },
+ "OilGasRig": {
+  "page": 735,
+  "color": "Black Symbol",
+  "rgb": []
+ },
+ "PilePost": {
+  "page": 735,
+  "color": "Black Dot",
+  "rgb": []
+ },
+ "LimitsVisualObservation": {
+  "page": 693,
+  "color": "Black",
+  "rgb": []
+ },
+ "LimitsUndercast": {
+  "page": 693,
+  "color": "Black",
+  "rgb": []
+ },
+ "LimitsRadarObservation": {
+  "page": 694,
+  "color": "Black",
+  "rgb": []
+ },
+ "ObservedIceEdge": {
+  "page": 694,
+  "color": "Black",
+  "rgb": []
+ },
+ "EstimatedIceEdge": {
+  "page": 694,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceEdgeFromRadar": {
+  "page": 694,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceCracks": {
+  "page": 695,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceCracksSpecific": {
+  "page": 695,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceLead": {
+  "page": 695,
+  "color": "Black",
+  "rgb": []
+ },
+ "IceFrozenLead": {
+  "page": 695,
+  "color": "Black",
+  "rgb": []
+ },
+ "DepthCurve": {
+  "page": 697,
+  "color": "Gray Thin Solid Line",
+  "rgb": []
+ },
+ "DepthContour": {
+  "page": 698,
+  "color": "Gray Thin Solid Line",
+  "rgb": []
+ },
+ "DepthArea": {
+  "page": 698,
+  "color": "Blue/Pale Blue/White",
+  "rgb": []
+ },
+ "Coastline": {
+  "page": 698,
+  "color": "Gray Thin Solid Line",
+  "rgb": []
+ },
+ "Island": {
+  "page": 699,
+  "color": "Brown Solid Fill",
+  "rgb": []
+ },
+ "Beach": {
+  "page": 699,
+  "color": "Beige Outline and Stipple Fill",
+  "rgb": []
+ },
+ "Water": {
+  "page": 699,
+  "color": "White Fill",
+  "rgb": []
+ },
+ "ForeshoreLine": {
+  "page": 699,
+  "color": "Yellow-Green Solid Line",
+  "rgb": []
+ },
+ "ForeshoreArea": {
+  "page": 700,
+  "color": "Yellow-Green Solid Fill",
+  "rgb": []
+ },
+ "AnchorageLine": {
+  "page": 701,
+  "color": "Magenta Dash/Chevron Line W/ Anchor Symbol",
+  "rgb": []
+ },
+ "AnchorageArea": {
+  "page": 701,
+  "color": "Magenta Dash/Chevron Outline W/ Anchor",
+  "rgb": []
+ },
+ "PierWharfQuay": {
+  "page": 702,
+  "color": "Gray Thin Solid Line",
+  "rgb": []
+ },
+ "FishTrapsArea": {
+  "page": 703,
+  "color": "Gray Rectangle Below Angle Line Pattern Fill Dashed Outline",
+  "rgb": []
+ },
+ "Drydock": {
+  "page": 703,
+  "color": "Brown Solid Area W/ Black Thin Outline",
+  "rgb": []
+ },
+ "OffshoreLoadingLine": {
+  "page": 704,
+  "color": "Gray Thick Solid Line",
+  "rgb": []
+ },
+ "OffshoreLoadingArea": {
+  "page": 704,
+  "color": "Brown Solid Fill",
+  "rgb": []
+ },
+ "RampAboveWater": {
+  "page": 705,
+  "color": "Black Solid Line",
+  "rgb": []
+ },
+ "RampBelowWater": {
+  "page": 705,
+  "color": "Black Dashed Line",
+  "rgb": []
+ },
+ "BreakwaterAboveWater": {
+  "page": 707,
+  "color": "Gray Solid Line",
+  "rgb": []
+ },
+ "BreakwaterBelowWater": {
+  "page": 707,
+  "color": "Gray Dashed Line",
+  "rgb": []
+ },
+ "Seawall": {
+  "page": 707,
+  "color": "Gray Solid Line",
+  "rgb": []
+ },
+ "PerchesStakesArea": {
+  "page": 709,
+  "color": "Blue Fill with Black Dot Outline",
+  "rgb": []
+ },
+ "LeadingLine": {
+  "page": 709,
+  "color": "Black Solid to Dashed Line",
+  "rgb": []
+ },
+ "UnderwaterDanger": {
+  "page": 711,
+  "color": "Blue/Black Blue Fill W/ Black Dot Outline",
+  "rgb": []
+ },
+ "FoulGroundArea": {
+  "page": 711,
+  "color": "Gray Pound (#) Offset Pattern Fill",
+  "rgb": []
+ },
+ "KelpArea": {
+  "page": 712,
+  "color": "Gray Kelp Symbol Pattern Fill",
+  "rgb": []
+ },
+ "Breakers": {
+  "page": 713,
+  "color": "Gray Thin Dashed Line",
+  "rgb": []
+ },
+ "Reef": {
+  "page": 713,
+  "color": "Black Jagged Line",
+  "rgb": []
+ },
+ "DiscoloredWater": {
+  "page": 713,
+  "color": "Blue Filled W/ Black Dot Outline",
+  "rgb": []
+ },
+ "CurrentFlowEbb": {
+  "page": 717,
+  "color": "Gray Arrow W/ No Feather",
+  "rgb": []
+ },
+ "CurrentFlowFlood": {
+  "page": 718,
+  "color": "Gray Arrow W/ One Feather",
+  "rgb": []
+ },
+ "VdrLevel1to2": {
+  "page": 719,
+  "color": "Dark Green (RGB 26:153:77)",
+  "rgb": [
+   [
+    26,
+    153,
+    77
+   ]
+  ]
+ },
+ "VdrLevel2to3": {
+  "page": 719,
+  "color": "Light Green (RGB 26:204:77)",
+  "rgb": [
+   [
+    26,
+    204,
+    77
+   ]
+  ]
+ },
+ "VdrLevel3to4": {
+  "page": 719,
+  "color": "Lime Green RGB (128:255:51)",
+  "rgb": [
+   [
+    128,
+    255,
+    51
+   ]
+  ]
+ },
+ "VdrLevel4to5": {
+  "page": 719,
+  "color": "Yellow-Green RGB (204:255:26)",
+  "rgb": [
+   [
+    204,
+    255,
+    26
+   ]
+  ]
+ },
+ "VdrLevel5to6": {
+  "page": 720,
+  "color": "Yellow RGB (255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "VdrLevel6to7": {
+  "page": 720,
+  "color": "Gold RGB (255:204:0)",
+  "rgb": [
+   [
+    255,
+    204,
+    0
+   ]
+  ]
+ },
+ "VdrLevel7to8": {
+  "page": 720,
+  "color": "Light Orange RGB (255:128:0)",
+  "rgb": [
+   [
+    255,
+    128,
+    0
+   ]
+  ]
+ },
+ "VdrLevel8to9": {
+  "page": 720,
+  "color": "Dark Orange RGB (255:77:0)",
+  "rgb": [
+   [
+    255,
+    77,
+    0
+   ]
+  ]
+ },
+ "VdrLevel9to10": {
+  "page": 721,
+  "color": "Red RGB (255:0:0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "BeachSlopeFlat": {
+  "page": 721,
+  "color": "Light Gray",
+  "rgb": []
+ },
+ "BeachSlopeGentle": {
+  "page": 721,
+  "color": "Dark Gray",
+  "rgb": []
+ },
+ "BeachSlopeModerate": {
+  "page": 721,
+  "color": "Light Gray Dot Fill with Gray Outline",
+  "rgb": []
+ },
+ "BeachSlopeSteep": {
+  "page": 722,
+  "color": "Dark Gray Dot Fill W/ Gray Outline",
+  "rgb": []
+ },
+ "MiwSolidRock": {
+  "page": 722,
+  "color": "Purple (RGB 255:0:255)",
+  "rgb": [
+   [
+    255,
+    0,
+    255
+   ]
+  ]
+ },
+ "MiwClay": {
+  "page": 722,
+  "color": "Periwinkle (RGB 100:130:255)",
+  "rgb": [
+   [
+    100,
+    130,
+    255
+   ]
+  ]
+ },
+ "MiwVeryCoarseSand": {
+  "page": 723,
+  "color": "Gold (RGB 255:180:0)",
+  "rgb": [
+   [
+    255,
+    180,
+    0
+   ]
+  ]
+ },
+ "MiwCoarseSand": {
+  "page": 723,
+  "color": "Light Gold (RGB 255:215:0)",
+  "rgb": [
+   [
+    255,
+    215,
+    0
+   ]
+  ]
+ },
+ "MiwMediumSand": {
+  "page": 723,
+  "color": "Yellow (RGB 255:235:0)",
+  "rgb": [
+   [
+    255,
+    235,
+    0
+   ]
+  ]
+ },
+ "MiwFineSand": {
+  "page": 723,
+  "color": "Light Yellow (RGB 255:255:140)",
+  "rgb": [
+   [
+    255,
+    255,
+    140
+   ]
+  ]
+ },
+ "MiwVeryFineSand": {
+  "page": 724,
+  "color": "Pale Yellow (RGB 255:255:220)",
+  "rgb": [
+   [
+    255,
+    255,
+    220
+   ]
+  ]
+ },
+ "MiwVeryFineSilt": {
+  "page": 724,
+  "color": "Turquoise (RGB 0:215:255)",
+  "rgb": [
+   [
+    0,
+    215,
+    255
+   ]
+  ]
+ },
+ "MiwFineSilt": {
+  "page": 724,
+  "color": "Aquamarine (RGB 25:255:230)",
+  "rgb": [
+   [
+    25,
+    255,
+    230
+   ]
+  ]
+ },
+ "MiwMediumSilt": {
+  "page": 724,
+  "color": "Green (RGB 0:255:0)",
+  "rgb": [
+   [
+    0,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwCoarseSilt": {
+  "page": 725,
+  "color": "Lime Green (RGB 200:255:105)",
+  "rgb": [
+   [
+    200,
+    255,
+    105
+   ]
+  ]
+ },
+ "MiwBoulders": {
+  "page": 725,
+  "color": "Red (RGB 255:0:0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "MiwCobblesOysterShells": {
+  "page": 725,
+  "color": "Dark Peach (RGB 255:150:150)",
+  "rgb": [
+   [
+    255,
+    150,
+    150
+   ]
+  ]
+ },
+ "MiwPebblesShells": {
+  "page": 725,
+  "color": "Peach (RGB 255:190:190)",
+  "rgb": [
+   [
+    255,
+    190,
+    190
+   ]
+  ]
+ },
+ "MiwSandAndShells": {
+  "page": 726,
+  "color": "Light Peach (RGB 255:220:220)",
+  "rgb": [
+   [
+    255,
+    220,
+    220
+   ]
+  ]
+ },
+ "MiwLand": {
+  "page": 726,
+  "color": "Gray (RGB 220:220:220)",
+  "rgb": [
+   [
+    220,
+    220,
+    220
+   ]
+  ]
+ },
+ "MiwNoData": {
+  "page": 726,
+  "color": "Light Gray (RGB 230:230:230)",
+  "rgb": [
+   [
+    230,
+    230,
+    230
+   ]
+  ]
+ },
+ "MiwRoughnessSmooth": {
+  "page": 726,
+  "color": "Green (RGB 0:255:0)",
+  "rgb": [
+   [
+    0,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwRoughnessModerate": {
+  "page": 727,
+  "color": "Yellow (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwRoughnessRough": {
+  "page": 727,
+  "color": "Red (RGB 0:255:0)",
+  "rgb": [
+   [
+    0,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwClutterLow": {
+  "page": 727,
+  "color": "Green (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwClutterMedium": {
+  "page": 727,
+  "color": "Yellow (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwClutterHigh": {
+  "page": 728,
+  "color": "Red (RGB 255:0:0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "MiwImpactBurial0": {
+  "page": 728,
+  "color": "Blue RGB (0:0:255)",
+  "rgb": [
+   [
+    0,
+    0,
+    255
+   ]
+  ]
+ },
+ "MiwImpactBurial0to10": {
+  "page": 728,
+  "color": "Green RGB (0:255:0)",
+  "rgb": [
+   [
+    0,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwImpactBurial10to20": {
+  "page": 728,
+  "color": "Yellow (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwImpactBurial20to75": {
+  "page": 729,
+  "color": "Orange (RGB 255:127:0)",
+  "rgb": [
+   [
+    255,
+    127,
+    0
+   ]
+  ]
+ },
+ "MiwImpactBurialOver75": {
+  "page": 729,
+  "color": "Red (RGB 255:0:00)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "MiwCategoryA": {
+  "page": 729,
+  "color": "Green (RGB 0:255:0)",
+  "rgb": [
+   [
+    0,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwCategoryB": {
+  "page": 729,
+  "color": "Yellow (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwCategoryC": {
+  "page": 730,
+  "color": "Red (RGB 255:0:0)",
+  "rgb": [
+   [
+    255,
+    0,
+    0
+   ]
+  ]
+ },
+ "MiwTypeA1": {
+  "page": 730,
+  "color": "Green (RGB 48:255:0)",
+  "rgb": [
+   [
+    48,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwTypeA2": {
+  "page": 730,
+  "color": "Light Green (RGB 127:255:0)",
+  "rgb": [
+   [
+    127,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwTypeA3": {
+  "page": 730,
+  "color": "Lime Green (RGB 175:255:0)",
+  "rgb": [
+   [
+    175,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwTypeB1": {
+  "page": 731,
+  "color": "Yellow-Green (RGB 207:255:0)",
+  "rgb": [
+   [
+    207,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwTypeB2": {
+  "page": 731,
+  "color": "Yellow (RGB 255:255:0)",
+  "rgb": [
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "MiwTypeB3": {
+  "page": 731,
+  "color": "Gold (RGB 255:207:0)",
+  "rgb": [
+   [
+    255,
+    207,
+    0
+   ]
+  ]
+ },
+ "MiwTypeC1": {
+  "page": 731,
+  "color": "Orange (RGB 255:127:0)",
+  "rgb": [
+   [
+    255,
+    127,
+    0
+   ]
+  ]
+ },
+ "MiwTypeC2": {
+  "page": 732,
+  "color": "Dark Orange (RGB 255:80:0)",
+  "rgb": [
+   [
+    255,
+    80,
+    0
+   ]
+  ]
+ },
+ "MiwTypeC3": {
+  "page": 732,
+  "color": "Orange-Red (RGB 255:48:0)",
+  "rgb": [
+   [
+    255,
+    48,
+    0
+   ]
+  ]
+ },
+ "MaritimeLimitBoundary": {
+  "page": 732,
+  "color": "Magenta Thin Short Dash Line",
+  "rgb": []
+ },
+ "MaritimeArea": {
+  "page": 732,
+  "color": "Magenta",
+  "rgb": []
+ },
+ "RestrictedArea": {
+  "page": 733,
+  "color": "Magenta Dashed T Line",
+  "rgb": []
+ },
+ "SweptArea": {
+  "page": 733,
+  "color": "Pink Dots",
+  "rgb": []
+ },
+ "TrainingArea": {
+  "page": 733,
+  "color": "Magenta/Magenta ! In Circle W/ Dashed Outline",
+  "rgb": []
+ },
+ "OperatorDefinedMaritimeArea": {
+  "page": 733,
+  "color": "Orange Solid Outline",
+  "rgb": []
+ },
+ "SubmarineCable": {
+  "page": 734,
+  "color": "Magenta",
+  "rgb": []
+ },
+ "SubmergedCrib": {
+  "page": 734,
+  "color": "Blue Fill W/ Black Dotted Outline",
+  "rgb": []
+ },
+ "Canal": {
+  "page": 734,
+  "color": "Black Solid Thick Line",
+  "rgb": []
+ },
+ "OilGasRigField": {
+  "page": 735,
+  "color": "Gray Dot Pattern Fill",
+  "rgb": []
+ },
+ "Pipeline": {
+  "page": 735,
+  "color": "Gray Dash Line with Circle",
+  "rgb": []
+ }
+}

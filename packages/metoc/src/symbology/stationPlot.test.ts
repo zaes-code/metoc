@@ -42,6 +42,13 @@ describe('the station plot', () => {
         expect(cx > 0 && Math.abs(cy) < 1).toBe(true);
     });
 
+    it('writes its figures without a halo, so none cuts the barb shaft under the temperature', () => {
+        const f = station({temperature: 24, dewPoint: 18, pressure: 1013.2, pressureChange: 1.9});
+        const figures = paintMetocGraphic(f, {resolution: 1000}).filter((p) => p.text);
+        expect(figures.map((p) => p.text!.text).sort()).toEqual(['132', '18', '19', '24']);
+        for (const p of figures) expect(p.text!.haloPx, p.text!.text).toBe(0);
+    });
+
     it('leaves out what is missing, and draws an empty plot circle for a missing sky cover', () => {
         const bare = paintMetocGraphic(station(), {resolution: 1000});
         expect(bare.some((p) => p.text)).toBe(false);

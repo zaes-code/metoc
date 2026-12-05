@@ -34,6 +34,30 @@ const LIGHT_GRAY = 'rgb(192, 192, 192)' as const;
 /** Three staggered strokes: open water, in the ice-concentration symbols. */
 const WATER_LINES = line('M1 9H9M3 12H11M1 15H9', 1.4);
 /** A filled arrowhead pointing right with its tip at (x, y). */
+/**
+ * Hatching across the ice island's hexagon (M7 4H17L22 12L17 20H7L2 12Z): lines of slope `2 * dir`,
+ * 1.8 units apart across x, each clipped to the hexagon.
+ */
+function hexHatch(dir: 1 | -1): string {
+    const hex: [number, number][] = [[7, 4], [17, 4], [22, 12], [17, 20], [7, 20], [2, 12]];
+    const segs: string[] = [];
+    // x = c + y / (2 * dir): walk c so the lines cover the hexagon.
+    for (let c = -12; c <= 36; c += 1.8) {
+        const pts: [number, number][] = [];
+        for (let i = 0; i < hex.length; i++) {
+            const [a, b] = [hex[i], hex[(i + 1) % hex.length]];
+            // Point on the line: x - y / (2 * dir) - c = 0.
+            const fa = a[0] - a[1] / (2 * dir) - c;
+            const fb = b[0] - b[1] / (2 * dir) - c;
+            if ((fa < 0) !== (fb < 0)) {
+                const t = fa / (fa - fb);
+                pts.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+            }
+        }
+        if (pts.length === 2) segs.push(`M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}L${pts[1][0].toFixed(2)} ${pts[1][1].toFixed(2)}`);
+    }
+    return segs.join('');
+}
 const head = (x: number, y: number, dir = 1): GlyphPart => solid(`M${x} ${y}L${x - dir * 4} ${y - 3}V${y + 3}Z`);
 /** The chart anchor. */
 const ANCHOR = [line('M12 3.5V20.5M7.5 6.5H16.5', 2), line('M4 14.5Q4.5 20.5 12 20.5Q19.5 20.5 20 14.5', 2)];
@@ -53,7 +77,7 @@ const CURLS = [1, 8.1, 15.2]
 const KELP_FROND =
     'M1 9.7C4 10.5 8 11.3 10.3 12C13 12.8 15 12.8 17.5 12.7C20.5 12.6 22 12.5 23 11.2M1.9 12L5.3 10.6M4.3 14.7C6.5 13.3 8.5 12.4 10.5 12.1M10.3 8.5C11.5 9.5 12.5 11.5 14.8 12.4M12 15.5C13.5 14 15 13 17 12.8';
 /** Bottom characteristic abbreviations, as chart type. */
-const abbrev = (text: string): GlyphDef => g({text, x: 12, y: 12.5, size: 13, italic: true, serif: true});
+const abbrev = (text: string): GlyphDef => g({text, x: 12, y: 12.5, size: 13, italic: true, serif: true, weight: 400});
 
 export const SET46_POINT_SPECS = [
     // Ice systems (Point3).
@@ -73,8 +97,9 @@ export const SET46_POINT_SPECS = [
         glyph: g(
             // "White hexagon/black hatches".
             {d: 'M7 4H17L22 12L17 20H7L2 12Z', fill: 'white', stroke: 'main', width: 1.4},
-            line('M5 8L11 20M7 4L15 20M11 4L18 18M15 4L20 14M3.5 14.5L6 20', 0.8),
-            line('M19 8L13 20M17 4L9 20M13 4L6 18M9 4L4 14M20.5 14.5L18 20', 0.8),
+            // Fine, close hatching both ways, as drawn: about ten lines each way.
+            line(hexHatch(1), 0.5),
+            line(hexHatch(-1), 0.5),
         ),
     }),
     metocSpec('BergyWater', 'Ice Concentration - Bergy Water', ICE, 46, '110201', 'Point3', ['black'], {glyph: g(line('M1 9.7H8.2M5.2 12H12.6M1 14.2H8.2', 1.4), line('M11.1 16.4L17 7.6L22.9 16.4Z'))}),
@@ -83,7 +108,7 @@ export const SET46_POINT_SPECS = [
     }),
     metocSpec('IceFree', 'Ice Concentration - Ice Free', ICE, 46, '110203', 'Point3', ['black'], {glyph: g(line('M5 9H14M9 12H19M5 15H14', 1.4))}),
     metocSpec('IceConvergence', 'Dynamic Processes - Convergence', ICE, 46, '110301', 'Point3', ['black'], {glyph: g(line('M2 12H9.3', 1.3), solid('M11.2 12L8.9 10.7V13.3Z'), line('M22 12H14.7', 1.3), solid('M12.7 12L15.1 10.7V13.3Z'))}),
-    metocSpec('IceDivergence', 'Dynamic Processes - Divergence', ICE, 46, '110302', 'Point3', ['black'], {glyph: g(line('M11 12H5', 2.4), head(2, 12, -1), line('M13 12H19', 2.4), head(22, 12))}),
+    metocSpec('IceDivergence', 'Dynamic Processes - Divergence', ICE, 46, '110302', 'Point3', ['black'], {glyph: g({d: 'M10.6 12H5.5', width: 1.6, cap: 'butt'}, head(2, 12, -1), {d: 'M13.4 12H18.5', width: 1.6, cap: 'butt'}, head(22, 12))}),
     metocSpec('IceShearing', 'Dynamic Processes - Shearing or Shear Zone', ICE, 46, '110303', 'Point3', ['black'], {
         glyph: g(line('M5 9H16', 2.4), head(20, 9), line('M19 15H8', 2.4), head(4, 15, -1)),
     }),
@@ -117,9 +142,9 @@ export const SET46_POINT_SPECS = [
 
     // Hydrography: depth, ports and harbours (Point1).
     metocSpec('Soundings', 'Depth - Soundings', DEP, 46, '120101', 'Point3', [LIGHT_GRAY], {
-        valueField: v('Depth', '63'),
-        glyph: g({text: '$value', x: 12, y: 12.5, size: 13}),
-        note: 'The standard sets the decimal as a subscript (6 over 3); the value is written as entered.',
+        valueField: v('Depth', '6.3'),
+        glyph: g({text: '$value', x: 12, y: 12.5, size: 13, italic: true, weight: 400}),
+        note: 'A depth with a decimal is written as the standard sets it: the whole metres, then the decimal smaller and lower (6.3 is a 6 with a small 3 at its foot).',
     }),
     metocSpec('BerthsOnshore', 'Ports - Berths (Onshore)', POR, 46, '120302', 'Point1', ['magenta'], {glyph: g({circle: [12, 12, 6], width: 1.8})}),
     metocSpec('BerthsAnchor', 'Ports - Berths (Anchor)', POR, 46, '120303', 'Point1', ['magenta'], {glyph: g(ANCHOR, {circle: [12, 12, 2.6], fill: 'halo', stroke: 'main', width: 1.4})}),
@@ -236,7 +261,7 @@ export const SET46_POINT_SPECS = [
     }),
     metocSpec('TideDataPoint', 'Tide and Current - Tide Data Point', TID, 46, '120704', 'Point1', ['gray'], {glyph: g(line('M12 2.5L20 12L12 21.5L4 12Z', 1.6))}),
     metocSpec('TideGauge', 'Tide and Current - Tide Gauge', TID, 46, '120705', 'Point1', ['magenta'], {
-        glyph: g({d: 'M3 6.25H21V17.75H3Z', stroke: TAN, width: 1.4}, {text: 'SS', x: 12, y: 12.3, size: 12.5}),
+        glyph: g({d: 'M3 6.25H21V17.75H3Z', stroke: TAN, width: 1.4}, {text: 'SS', x: 12, y: 12.3, size: 11, halo: false}),
     }),
 
     // Man-made structures (Point1).

@@ -80,7 +80,8 @@ export function metocThumbnailSvg(name: MetocGraphicName, options: ThumbnailOpti
     for (const p of paints) {
         const dash = p.stroke?.dashPx ? ` stroke-dasharray="${p.stroke.dashPx.map((d) => num(d * resolution)).join(' ')}"` : '';
         const stroke = p.stroke
-            ? ` stroke="${esc(p.stroke.color)}" stroke-width="${num(p.stroke.widthPx * resolution)}" stroke-linecap="round" stroke-linejoin="round"${dash}`
+            ? // Caps as the map renderers draw them: a dash is butt-capped, so its gaps stay open.
+              ` stroke="${esc(p.stroke.color)}" stroke-width="${num(p.stroke.widthPx * resolution)}" stroke-linecap="${p.stroke.cap ?? (p.stroke.dashPx?.length ? 'butt' : 'round')}" stroke-linejoin="${p.stroke.join ?? 'round'}"${dash}`
             : ' stroke="none"';
         if (p.geometry.type === 'LineString') {
             parts.push(`<polyline points="${p.geometry.coordinates.map(pt).join(' ')}" fill="none"${stroke}/>`);
@@ -92,12 +93,17 @@ export function metocThumbnailSvg(name: MetocGraphicName, options: ThumbnailOpti
             const y = height - p.geometry.coordinates[1];
             const deg = (-p.text.rotation * 180) / Math.PI;
             parts.push(
-                `<text x="${num(x)}" y="${num(y)}" transform="rotate(${num(deg)} ${num(x)} ${num(y)})" font-family="sans-serif" ` +
-                    `font-size="${num(p.text.sizePx * resolution)}" text-anchor="middle" dominant-baseline="central" fill="${esc(p.text.color)}">${esc(p.text.text)}</text>`,
+                `<text x="${num(x)}" y="${num(y)}" transform="rotate(${num(deg)} ${num(x)} ${num(y)})" font-family="${esc(p.text.fontFamily ?? 'sans-serif')}" ` +
+                    `font-size="${num(p.text.sizePx * resolution)}" font-weight="${p.text.fontWeight ?? 600}"${p.text.fontStyle ? ` font-style="${p.text.fontStyle}"` : ''} ` +
+                    `text-anchor="middle" dominant-baseline="central" fill="${esc(p.text.color)}">${esc(p.text.text)}</text>`,
             );
         }
     }
     // Written as numbers: a JavaScript caller may pass anything as a size.
     const [w, h] = [num(Number(width)), num(Number(height))];
+    // A graphic drawn only in white (Water) would vanish on a light picker: give it the grey ground its plate has.
+    const colors = paints.flatMap((p) => [p.stroke?.color, p.fill?.color, p.text?.color]).filter((c): c is string => !!c);
+    const white = (c: string) => /^(#fff(fff)?|white|rgba?\(\s*255,\s*255,\s*255\s*(,\s*1(\.0*)?\s*)?\))$/i.test(c.trim());
+    if (colors.length && colors.every(white)) parts.unshift(`<rect width="${w}" height="${h}" fill="#c8ccd0"/>`);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join('')}</svg>`;
 }

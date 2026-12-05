@@ -17,10 +17,11 @@
 import {MetocGraphicName as N, type MetocColor, type MetocColorRole, type MetocGraphicSpec} from '../core/catalog.js';
 import {colorOf, getMetocConfig, lineWidth, pipSize} from '../core/config.js';
 import {circleRing, decorationFit, displacedPath, estimateTextWidth, evenSlots, offset, type Paint, type PathWalker, type ProjectedPosition as P, runsOutside, semicircleRing, type Spans, triangleRing, uprightAngle, type ViewExtent, visibleSlots} from '@zaes/symbology-engine';
+import type {LineStyleDef} from '../core/specTypes.js';
 import type {MetocProperties} from '../core/types.js';
 import {AREA_PAINTERS} from './areaPaints.js';
 import {POINT_PAINTERS} from './pointPaints.js';
-import {areaStylePainter, glyphOnBottomPainter, glyphPainter, lineStylePainter, middleGlyphLinePainter} from './stylePaints.js';
+import {areaStylePainter, glyphOnBottomPainter, glyphPainter, lineStylePainter, middleGlyphLinePainter, soundingPainter} from './stylePaints.js';
 import {iceAreaPainter} from './eggCode.js';
 
 /** What a painter is handed. */
@@ -88,6 +89,47 @@ function runsShown(input: PainterInput, runs: readonly [number, number][], pad: 
     }
     return out;
 }
+
+/**
+ * The path between `a` and `b` displaced sideways by `by`, sampled at whole multiples of `step` along
+ * the path (and at both ends), so a stretch painted for a view has the same points on screen as the
+ * whole line. A run too long to sample that finely (no view, zoomed far in) takes fewer samples.
+ */
+function railAlong(w: PathWalker, a: number, b: number, step: number, by: number): P[] {
+    const s = Math.max(step, (b - a) / 50_000);
+    const out: P[] = [];
+    const push = (d: number) => {
+        const {point, dir} = w.at(d);
+        out.push(offset(point, dir, 0, by));
+    };
+    push(a);
+    for (let d = Math.floor(a / s) * s + s; d < b; d += s) push(d);
+    if (b > a) push(b);
+    return out;
+}
+
+/**
+ * A lead: a channel of open water, drawn as Table M-III draws it, two thin rails with nothing
+ * between them, open at the ends. The rails come from the style's casing (outer edge) and line
+ * (the channel); a frozen lead's rungs are the style's decorations. Laid only near the view.
+ */
+const lead: Painter = (input) => {
+    const {walker: w, resolution: r, spec} = input;
+    const style = spec.lineStyle as LineStyleDef;
+    const outer = style.casing?.widthPx ?? 14.5;
+    const inner = style.widthPx ?? 11.5;
+    const railPx = (outer - inner) / 2;
+    const apartPx = (outer + inner) / 4;
+    const color = mainColor(input);
+    const out: Paint[] = [];
+    for (const [a, b] of runsShown(input, [[0, w.length]], 0))
+        for (const side of [1, -1]) {
+            const rail = line(railAlong(w, a, b, 2 * r, side * apartPx * r), color, undefined, railPx);
+            out.push({...rail, stroke: {...rail.stroke!, cap: 'butt'}});
+        }
+    if (style.decorations?.length) out.push(...lineStylePainter({...input, spec: {...spec, lineStyle: {...style, color: 'main', casing: undefined, hideLine: true}}}));
+    return out;
+};
 
 /** The line alone, when the graphic is too small on screen for its decoration. */
 function plain(input: PainterInput, dashPx?: readonly number[]): Paint[] {
@@ -426,7 +468,10 @@ function isopleth(dashed: boolean | ((props: MetocProperties) => boolean), optio
         let stops = options.intervalPx ? Math.max(2, Math.round(w.length / (options.intervalPx * res))) : 2;
         // Fewer stops when the labels would crowd each other; none when even the middle one would not fit.
         while (stops > 2 && w.length / stops <= halfGap * 3) stops--;
-        const inner = w.length > halfGap * 4 ? Array.from({length: stops - 1}, (_, k) => (w.length * (k + 1)) / stops) : [];
+        // Only the stops near the view, each where the whole line has it: a long depth curve at street
+        // zoom would otherwise lay thousands of labels and gaps off screen.
+        const inner: number[] = [];
+        if (w.length > halfGap * 4) for (const i of slotsShown(input, stops + 1, w.length / stops, 0, halfGap)) if (i >= 1 && i < stops) inner.push((w.length * i) / stops);
         for (const run of runsOutside(w, inner.map((at) => [at - halfGap, at + halfGap] as [number, number]))) paints.push(line(run, color, dashPx, width));
 
         const label = (point: P, dir: P): Paint => ({
@@ -487,6 +532,7 @@ const METOC_PAINTERS: Readonly<Partial<Record<N, Painter>>> = {
     [N.InterTropicalDiscontinuity]: itd,
     [N.CalmWinds]: POINT_PAINTERS.calmWinds,
     [N.WindBarb]: POINT_PAINTERS.windBarb,
+    [N.Soundings]: soundingPainter,
     [N.StationPlot]: POINT_PAINTERS.stationPlot,
     [N.JetStream]: arrowedLine,
     [N.StreamLine]: arrowedLine,
@@ -502,6 +548,8 @@ const METOC_PAINTERS: Readonly<Partial<Record<N, Painter>>> = {
     [N.DepthContour]: isopleth(false, {intervalPx: 320, widthPx: 1.3}),
     [N.TropicalStormWindArea]: AREA_PAINTERS.tropicalStormWindArea,
     [N.AnchorageArea]: glyphOnBottomPainter,
+    [N.IceLead]: lead,
+    [N.IceFrozenLead]: lead,
     [N.AnchorageLine]: middleGlyphLinePainter,
     [N.InstrumentFlightRule]: AREA_PAINTERS.solid,
     [N.MarginalVisualFlightRule]: AREA_PAINTERS.scallop,

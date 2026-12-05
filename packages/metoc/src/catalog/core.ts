@@ -92,13 +92,14 @@ export const CORE_SPECS = [
     metocSpec('InstrumentFlightRule', 'Instrument Flight Rule (IFR)', A, 45, '170100', 'Area2', ['warm']),
     metocSpec('MarginalVisualFlightRule', 'Marginal Visual Flight Rule (MVFR)', A, 45, '170200', 'Area2', ['cold']),
     metocSpec('Turbulence', 'Turbulence', A, 45, '170300', 'Area2', ['cold']),
-    metocSpec('Icing', 'Icing', A, 45, '170400', 'Area2', ['brown']),
+    // Rows that name a colour and print no RGB take their drawing's colour (R-029).
+    metocSpec('Icing', 'Icing', A, 45, '170400', 'Area2', ['rgb(189, 154, 56)']),
     metocSpec('LiquidPrecipitation', 'Liquid Precipitation - Non-Convective Continuous or Intermittent', A, 45, '170500', 'Area2', ['green']),
     metocSpec('ConvectivePrecipitation', 'Liquid Precipitation - Convective', A, 45, '170501', 'Area2', ['green']),
     metocSpec('FreezingPrecipitation', 'Freezing/Frozen Precipitation', A, 45, '170600', 'Area2', ['warm']),
     metocSpec('Thunderstorm', 'Thunderstorm', A, 45, '170700', 'Area2', ['warm']),
-    metocSpec('Fog', 'Fog', A, 45, '170800', 'Area2', ['yellow']),
-    metocSpec('DustOrSand', 'Dust or Sand', A, 45, '170900', 'Area2', ['brown']),
+    metocSpec('Fog', 'Fog', A, 45, '170800', 'Area2', ['rgb(255, 255, 0)']),
+    metocSpec('DustOrSand', 'Dust or Sand', A, 45, '170900', 'Area2', ['rgb(165, 121, 82)']),
     metocSpec('OperatorDefinedFreeformArea', 'Operator-Defined Freeform Area', A, 45, '171000', 'Area2', ['black'], {
         valueField: v('Label', 'Area name'),
         operatorColor: true,

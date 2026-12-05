@@ -424,15 +424,6 @@ input:focus-visible {
     pointer-events: none;
 }
 
-.panels.bottom {
-    top: auto;
-    /* At the right edge, above the map's attribution; held below the map controls above it, which
-       stand at most about 200 px tall, so a long panel scrolls rather than runs under them. */
-    right: 12px;
-    bottom: 28px;
-    max-height: calc(100% - 252px);
-}
-
 /* The map controls: one column of icon buttons at the top right, as the tactical-graphics sample's. */
 .map-controls {
     position: absolute;
@@ -711,6 +702,95 @@ kbd {
    white until hovered. */
 .drawbar button:not(.primary) {
     background: var(--surface);
+}
+
+/* The selected graphic: a bar at the bottom of the map, as the military-symbols sample's. */
+.selection {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    z-index: 5;
+    max-width: calc(100% - 28px);
+}
+
+.selection-preview {
+    flex: none;
+    width: 64px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--thumb-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.selection-preview svg {
+    max-width: 60px;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+}
+
+.selection-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    margin-right: 6px;
+}
+
+.selection-text strong {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 320px;
+}
+
+.selection-text .mono {
+    color: var(--muted);
+    font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.selection button.ghost {
+    background: transparent;
+    border-color: transparent;
+}
+
+.selection button.ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--border);
+}
+
+/* The bar stands where the status line would: the line moves up over it while something is selected. */
+.stage:has(#selection:not([hidden])) #status {
+    bottom: 92px;
+}
+
+/* While drawing, the draw bar's place; while selected, the selection's. */
+.stage:has(#selection:not([hidden])) .drawbar {
+    bottom: 92px;
+}
+
+/* The edit panel: the selected graphic's properties, at the right, as the military-symbols sample's. */
+.panel.properties {
+    width: 320px;
+}
+
+.properties .head .close {
+    margin-left: auto;
+    flex: none;
 }
 
 /* The selected graphic, drawn as it is, beside its name: the picker's frame, one size for every graphic. */

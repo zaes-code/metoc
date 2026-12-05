@@ -145,3 +145,23 @@ describe('ringSelfIntersects', () => {
         expect(ringSelfIntersects([[0, 0], [10, 0], [5, 8]])).toBe(false);
     });
 });
+
+describe('soundings (Table M-II)', () => {
+    const texts = (value: string) => paint(N.Soundings, {value}).filter((p) => p.text);
+
+    it('sets a decimal smaller and lower after the whole metres', () => {
+        const [whole, decimal] = texts('6.3');
+        expect([whole.text!.text, decimal.text!.text]).toEqual(['6', '3']);
+        expect(decimal.text!.sizePx).toBeLessThan(whole.text!.sizePx);
+        const at = (p: Paint) => p.geometry.coordinates as unknown as P;
+        expect(at(decimal)[0]).toBeGreaterThan(at(whole)[0]);
+        expect(at(decimal)[1]).toBeLessThan(at(whole)[1]);
+        expect(whole.text!.fontStyle).toBe('italic');
+        expect(texts('12,5').map((p) => p.text!.text)).toEqual(['12', '5']);
+    });
+
+    it('writes a value with no decimal as entered', () => {
+        expect(texts('63').map((p) => p.text!.text)).toEqual(['63']);
+        expect(texts('about 4').map((p) => p.text!.text)).toEqual(['about 4']);
+    });
+});

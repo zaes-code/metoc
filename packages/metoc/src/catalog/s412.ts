@@ -37,13 +37,25 @@ const S412_COLORS = {
 type Token = keyof typeof S412_COLORS;
 
 /**
+ * Colours the S-412 sources give beside the day palette's first entries: colorProfile.xml's second
+ * WXLBL and WXSTB (labelled there for the 6 to 9 m and 9 to 14 m wave heights), and the outlines of the
+ * specification's thunderstorm and restricted-visibility samples (Annex A, page 3).
+ */
+const S412_SAMPLE = {
+    waveLight: '#b4d2eb',
+    waveSteel: '#789bcd',
+    thunderstorm: '#a61c00',
+    restrictedVisibility: '#434343',
+} as const;
+
+/**
  * An S-412 warning area: the outline in the graphic's main colour (its first, the rule's line
  * token), the fill in the rule's fill token at `1 - transparency`.
  */
-function warning(fill: Token, transparency: number): {areaStyle: AreaStyleDef} {
+function warning(fill: Token | `#${string}`, transparency: number): {areaStyle: AreaStyleDef} {
     return {
         areaStyle: {
-            fill: {color: S412_COLORS[fill], opacity: 1 - transparency},
+            fill: {color: (fill.startsWith('#') ? fill : S412_COLORS[fill as Token]) as `#${string}`, opacity: 1 - transparency},
             outline: {color: 'main', widthPx: 0.64 * S100_PX_PER_MM},
         },
     };
@@ -77,17 +89,18 @@ export const S412_SPECS = [
         note: 'The draft portrayal catalogue has no rule for this threshold: its wave rules predate it and stop at four levels, from 4 to 6 m. Drawn in the palette\'s very light blue (WXVLB, defined there and used by no rule), lighter than the 4 to 6 m warning, with the same outline.',
     }),
     metocSpec('S412WaveWarning4To6m', 'Significant Wave Height Warning - 4 to 6 m', W, 46, null, 'Area1', [S412_COLORS.WXBLU], {
-        ...warning('WXLBL', 0.4),
+        ...warning(S412_SAMPLE.waveLight, 0.4),
         ...s412('SignificantWaveHeightWarning', 'significantWaveHeightWarningThreshold', 2),
-        note: 'The portrayal catalogue\'s first wave level, which its draft portrayals sheet names "four to six metres"; the feature catalogue has since put 2.5 to 4 m first.',
+        note: 'The portrayal catalogue\'s first wave level, which its draft portrayals sheet names "four to six metres"; the feature catalogue has since put 2.5 to 4 m first. The rule fills this level with WXLBL, drawn with the second WXLBL entry of colorProfile.xml (#b4d2eb), although the profile labels that entry for 6 to 9 m: the 6 to 9 m rule fills with WXSKB, and taking the label instead would draw 4 to 6 m and 6 to 9 m in nearly the same blue.',
     }),
     metocSpec('S412WaveWarning6To9m', 'Significant Wave Height Warning - 6 to 9 m', W, 46, null, 'Area1', [S412_COLORS.WXBLU], {
         ...warning('WXSKB', 0.4),
         ...s412('SignificantWaveHeightWarning', 'significantWaveHeightWarningThreshold', 3),
     }),
     metocSpec('S412WaveWarning9To14m', 'Significant Wave Height Warning - 9 to 14 m', W, 46, null, 'Area1', [S412_COLORS.WXDSB], {
-        ...warning('WXSTB', 0.5),
+        ...warning(S412_SAMPLE.waveSteel, 0.5),
         ...s412('SignificantWaveHeightWarning', 'significantWaveHeightWarningThreshold', 4),
+        note: 'Filled with the second WXSTB entry of colorProfile.xml (#789bcd), which the profile labels for 9 to 14 m; the rule fills this level with WXSTB.',
     }),
     metocSpec('S412WaveWarningOver14m', 'Significant Wave Height Warning - Over 14 m', W, 46, null, 'Area1', [S412_COLORS.WXNAV], {
         ...warning('WXNAV', 0.6),
@@ -104,12 +117,14 @@ export const S412_SPECS = [
         ...s412('IceAccretionWarning', 'iceAccretionRate', 2),
     }),
 
-    metocSpec('S412RestrictedVisibility', 'Restricted Visibility Warning', W, 45, null, 'Area1', [S412_COLORS.WXGRY], {
-        ...warning('WXGRY', 0.7),
+    metocSpec('S412RestrictedVisibility', 'Restricted Visibility Warning', W, 45, null, 'Area1', [S412_SAMPLE.restrictedVisibility], {
+        ...warning(S412_SAMPLE.restrictedVisibility, 0.5),
         ...s412('RestrictedVisibilityWarning'),
+        note: 'Drawn as the sample in the specification draws it: a dark grey outline over the same grey at half opacity. Its draft rule (WXGRY, 0.7 transparency) is lighter and greener.',
     }),
-    metocSpec('S412Thunderstorm', 'Thunderstorm Warning', W, 45, null, 'Area1', [S412_COLORS.WXBRN], {
-        ...warning('WXBRN', 0.5),
+    metocSpec('S412Thunderstorm', 'Thunderstorm Warning', W, 45, null, 'Area1', [S412_SAMPLE.thunderstorm], {
+        ...warning(S412_SAMPLE.thunderstorm, 0.5),
         ...s412('ThunderstormWarning'),
+        note: 'Drawn as the sample in the specification draws it: a dark red outline over the same red at half opacity. Its draft rule (WXBRN, brown) is not followed.',
     }),
 ] as const;

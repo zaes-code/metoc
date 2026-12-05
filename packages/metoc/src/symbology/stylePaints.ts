@@ -36,6 +36,29 @@ export const glyphPainter: Painter = (input) => {
     return paintGlyph(fitValueBox(glyph, value), {at: input.walker.path[0], resolution: input.resolution, main: mainColorOf(input), value});
 };
 
+/**
+ * A sounding, as a chart writes one: the whole metres, and a decimal set smaller and lower after
+ * them (6.3 is a 6 with a small 3 at its foot). A value with no decimal is written as it is.
+ */
+export const soundingPainter: Painter = (input) => {
+    const glyph = input.spec.glyph;
+    const parts = input.props.value?.trim().match(/^(\d+)[.,](\d+)$/);
+    if (!glyph || !parts) return glyphPainter(input);
+    const [, whole, decimal] = parts;
+    const [size, small] = [13, 9];
+    // Figures are about 0.55 em wide: the pair is centred on the glyph's middle, as one value is.
+    const [w1, w2] = [whole.length * size * 0.55, decimal.length * small * 0.55];
+    const left = 12 - (w1 + w2) / 2;
+    const sounding: GlyphDef = {
+        ...glyph,
+        parts: [
+            {text: whole, x: left + w1 / 2, y: 12.5, size, italic: true, weight: 400},
+            {text: decimal, x: left + w1 + w2 / 2, y: 16, size: small, italic: true, weight: 400},
+        ],
+    };
+    return paintGlyph(sounding, {at: input.walker.path[0], resolution: input.resolution, main: mainColorOf(input)});
+};
+
 /** A plain line, with its decorations; an arrow's feathers drawn as Table M-III draws a current's. */
 export const lineStylePainter: Painter = (input) => {
     const style = input.spec.lineStyle as LineStyleDef;
@@ -126,9 +149,13 @@ export const glyphOnBottomPainter: Painter = (input) => {
 
 function paintArea(input: PainterInput, style: AreaStyleDef): Paint[] {
     const {spec, props} = input;
-    return paintAreaStyle(style, styleContext(input), {
-        // Area2: colour-filled with no outer boundary line, when the operator asks for it.
-        filled: props.filled && spec.drawRule === 'Area2' ? {opacity: getMetocConfig().areaFillOpacity} : undefined,
+    const filled = !!props.filled && spec.drawRule === 'Area2';
+    // Area2's filled form has no outer boundary line: a ring of marks standing for the line goes too.
+    const shown = filled && style.outlineGlyph ? {...style, outlineGlyph: undefined} : style;
+    return paintAreaStyle(shown, styleContext(input), {
+        // Area2: colour-filled with no outer boundary line, when the operator asks for it. A row the
+        // standard already draws as a solid fill (an island, the foreshore) keeps its own fill.
+        filled: filled ? {opacity: style.fill ? (style.fill.opacity ?? 1) : getMetocConfig().areaFillOpacity} : undefined,
         dash: props.dashed && spec.operatorDash ? [10, 6] : undefined,
         text: spec.valueField ? props.value?.trim() : undefined,
     });

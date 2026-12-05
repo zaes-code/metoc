@@ -21,19 +21,22 @@ const line = (d: string, width = 1.6): GlyphPart => ({d, width});
 // ── primitives ─────────────────────────────────────────────────────────────────
 
 const dot = (x: number, y: number, r = 2.2): GlyphPart => ({circle: [x, y, r], fill: 'main'});
-const comma = (x: number, y: number): GlyphPart[] => [
-    {circle: [x, y, 1.9], fill: 'main'},
-    {d: `M${x + 1.8} ${y - 0.2} Q${x + 2} ${y + 3.2} ${x - 1.2} ${y + 4.4}`, width: 1.5},
+const comma = (x: number, y: number, s = 1): GlyphPart[] => [
+    {circle: [x, y, 1.9 * s], fill: 'main'},
+    {d: `M${x + 1.8 * s} ${y - 0.2 * s} Q${x + 2 * s} ${y + 3.2 * s} ${x - 1.2 * s} ${y + 4.4 * s}`, width: 1.5 * s},
 ];
 /** The snow star: a horizontal stroke crossed by two at ±60°, six arms of equal length. */
 const star = (x: number, y: number, r = 2.9): GlyphPart => ({
     d: `M${x - r} ${y}H${x + r}M${x - r / 2} ${y - r * 0.866}L${x + r / 2} ${y + r * 0.866}M${x - r / 2} ${y + r * 0.866}L${x + r / 2} ${y - r * 0.866}`,
     width: 1.3,
 });
-/** The shower triangle, point down, its top edge at `top`; with a bar, moderate or heavy. */
+/**
+ * The shower triangle, point down, its top edge at `top`; with a bar, moderate or heavy. As drawn it
+ * is about two thirds as wide as it is tall, and the bar runs from side to side.
+ */
 const shower = (top: number, h = 10, bar = false): GlyphPart[] => [
-    line(`M${12 - h * 0.42} ${top}H${12 + h * 0.42}L12 ${top + h}Z`, 1.4),
-    ...(bar ? [line(`M${12 - h * 0.33} ${top + h * 0.22}H${12 + h * 0.33}`, 1.4)] : []),
+    line(`M${12 - h * 0.33} ${top}H${12 + h * 0.33}L12 ${top + h}Z`, 1.4),
+    ...(bar ? [line(`M${12 - h * 0.33 * 0.78} ${top + h * 0.22}H${12 + h * 0.33 * 0.78}`, 1.4)] : []),
 ];
 /** The four intensity layouts of rain, drizzle and snow, as mark centres. */
 const LAYOUT = {
@@ -94,6 +97,9 @@ const COIL = ((): string => {
     return `M${pts.join('L')}`;
 })();
 const BOX = line('M5 5H19V19H5Z', 1.6);
+/** Glaze's line across the ground box, as drawn: level at the walls, a rounded shoulder each side, a round dip in the middle. */
+const groundWave = (y: number): string =>
+    `M5 ${y}C7 ${y} 7.6 ${y - 0.9} 8.9 ${y - 0.9}C10.1 ${y - 0.9} 9.4 ${y + 2} 12 ${y + 2}C14.6 ${y + 2} 13.9 ${y - 0.9} 15.1 ${y - 0.9}C16.4 ${y - 0.9} 17 ${y} 19 ${y}`;
 const OPEN_TOP = line('M5 4V19H19V4', 1.6);
 const L_SHAPE = line('M5 4V19H19', 1.6);
 const DIAGONAL = line('M5 19L19 5', 1.4);
@@ -110,8 +116,14 @@ const asterisk = (x = 12, y = 11.5, r = 2.9): GlyphPart => ({
         .join(''),
     width: 2,
 });
-const downArrow = (x: number, top: number): GlyphPart[] => [line(`M${x} ${top}V17`, 1.2), line(`M${x - 1.6} 15.6L${x} 17.4L${x + 1.6} 15.6`, 1.2)];
-const RIGHT_ARROW = [line('M9.2 16.8H17.4', 1.2), line('M15.6 15.2L17.6 16.8L15.6 18.4', 1.2)];
+/** The snow boxes' arrows, as drawn: a thin shaft and a small filled head, clear of the box. */
+const downArrow = (x: number, top: number, tip = 16.6): GlyphPart[] => [
+    line(`M${x} ${top}V${tip - 1.2}`, 0.8),
+    {d: `M${x - 0.8} ${tip - 1.6}H${x + 0.8}L${x} ${tip}Z`, fill: 'main', width: 0.4},
+];
+const RIGHT_ARROW = [line('M9.2 16.6H16.4', 0.8), {d: 'M16 15.8V17.4L17.6 16.6Z', fill: 'main', width: 0.4} as GlyphPart];
+/** The asterisk in the upper-left half of a box with a diagonal: smaller, clear of the walls and the diagonal. */
+const cornerAsterisk = (): GlyphPart => ({...asterisk(9.1, 9.2, 2.2), width: 1.6});
 const CIRCLE = {circle: [12, 12, 9] as const, width: 1.4};
 
 // ── entries ────────────────────────────────────────────────────────────────────
@@ -144,12 +156,12 @@ export const SET45_POINT_SPECS = [
     metocSpec('TurbulenceLight', 'Turbulence - Light', TI, 45, '120100', 'Point3', ['cold'], {glyph: g(line('M3 17L12 8L21 17', 1.3), HEIGHT_BELOW), valueField: HEIGHT, note: HEIGHT_NOTE}),
     metocSpec('TurbulenceModerate', 'Turbulence - Moderate', TI, 45, '120200', 'Point3', ['cold'], {glyph: g(line('M1 17H4L12 9L20 17H23', 1.3), HEIGHT_BELOW), valueField: HEIGHT, note: HEIGHT_NOTE}),
     metocSpec('TurbulenceSevere', 'Turbulence - Severe', TI, 45, '120300', 'Point3', ['cold'], {
-        glyph: g(line('M1 18H4L12 10L20 18H23', 1.3), line('M8.1 12.8L12 8.9L15.9 12.8', 1.3), HEIGHT_BELOW),
+        glyph: g(line('M1 18H4L12 10L20 18H23', 1.1), line('M8.1 11.3L12 7.4L15.9 11.3', 1.1), HEIGHT_BELOW),
         valueField: HEIGHT,
         note: HEIGHT_NOTE,
     }),
     metocSpec('TurbulenceExtreme', 'Turbulence - Extreme', TI, 45, '120400', 'Point3', ['cold'], {
-        glyph: g(line('M1 18H4L12 10L20 18H23', 1.3), line('M8.1 12.8L12 8.9L15.9 12.8', 1.3), line('M8.1 11.7L12 7.8L15.9 11.7', 1.3), HEIGHT_BELOW),
+        glyph: g(line('M1 18H4L12 10L20 18H23', 1.1), line('M8.1 11.3L12 7.4L15.9 11.3', 1.1), line('M8.1 8.7L12 4.8L15.9 8.7', 1.1), HEIGHT_BELOW),
         valueField: HEIGHT,
         note: HEIGHT_NOTE,
     }),
@@ -164,21 +176,21 @@ export const SET45_POINT_SPECS = [
     // light bars run from the line outward, its moderate and severe bars across both halves.
     ...(['Light', 'Moderate', 'Severe'] as const).flatMap((level, i) => {
         const bars = (cx: number, from: number, to: number, gap: number) =>
-            [[0], [-0.5, 0.5], [-1, 0, 1]][i].map((k) => line(`M${cx + k * gap} ${from}V${to}`, 1.4));
+            [[0], [-0.5, 0.5], [-1, 0, 1]][i].map((k) => line(`M${cx + k * gap} ${from}V${to}`, 1.1));
         const codes = ['01', '02', '03'][i];
         const mixedBars = [
-            [...bars(7.25, 12, 19.7, 2), ...bars(16.75, 4.3, 12.1, 2)],
-            [...bars(7.25, 7.6, 18, 2), ...bars(16.75, 6.1, 16.4, 2)],
-            [...bars(7.25, 7.5, 17.8, 2), ...bars(16.75, 6.1, 16.4, 2)],
+            [...bars(7.25, 12, 19.7, 2.4), ...bars(16.75, 4.3, 12.1, 2.4)],
+            [...bars(7.25, 7.6, 18, 2.4), ...bars(16.75, 6.1, 16.4, 2.4)],
+            [...bars(7.25, 7.5, 17.8, 2.4), ...bars(16.75, 6.1, 16.4, 2.4)],
         ][i];
         return [
             metocSpec(`IcingClear${level}`, `Clear Icing - ${level}`, TI, 45, `1301${codes}`, 'Point3', ['icingBrown'], {
-                glyph: g(line('M3.5 16A8.5 7.4 0 0 1 20.5 16', 1.6), bars(12, 7.6, 17.1, 1.9), HEIGHT_BELOW),
+                glyph: g(line('M3.5 16A8.5 7.4 0 0 1 20.5 16', 1.6), bars(12, 7.6, 17.1, 2.4), HEIGHT_BELOW),
                 valueField: HEIGHT,
                 note: HEIGHT_NOTE,
             }),
             metocSpec(`IcingRime${level}`, `Rime Icing - ${level}`, TI, 45, `1302${codes}`, 'Point3', ['icingBrown'], {
-                glyph: g(line('M3.5 8A8.5 7.4 0 0 0 20.5 8', 1.6), bars(12, 6.9, 16.4, 1.9), HEIGHT_BELOW),
+                glyph: g(line('M3.5 8A8.5 7.4 0 0 0 20.5 8', 1.6), bars(12, 6.9, 16.4, 2.4), HEIGHT_BELOW),
                 valueField: HEIGHT,
                 note: HEIGHT_NOTE,
             }),
@@ -220,8 +232,8 @@ export const SET45_POINT_SPECS = [
     metocSpec('DrizzleContinuousModerate', 'Drizzle - Intermittent Moderate/Continuous Moderate', WX, 45, '160404', 'Point7', ['green'], {glyph: marks('continuousModerate', comma)}),
     metocSpec('DrizzleIntermittentHeavy', 'Drizzle - Intermittent Heavy', WX, 45, '160405', 'Point7', ['green'], {glyph: marks('intermittentHeavy', comma)}),
     metocSpec('DrizzleContinuousHeavy', 'Drizzle - Intermittent Heavy/Continuous Heavy', WX, 45, '160406', 'Point7', ['green'], {glyph: marks('continuousHeavy', comma)}),
-    metocSpec('FreezingDrizzleLight', 'Freezing Drizzle - Light', WX, 45, '160501', 'Point7', ['warm'], {glyph: g(FREEZE, comma(6.6, 10.8))}),
-    metocSpec('FreezingDrizzleModerateHeavy', 'Freezing Drizzle - Moderate/Heavy', WX, 45, '160502', 'Point7', ['warm'], {glyph: g(FREEZE, comma(6.6, 10.8), comma(16.9, 10.8))}),
+    metocSpec('FreezingDrizzleLight', 'Freezing Drizzle - Light', WX, 45, '160501', 'Point7', ['warm'], {glyph: g(FREEZE, comma(6.9, 10.9, 0.6))}),
+    metocSpec('FreezingDrizzleModerateHeavy', 'Freezing Drizzle - Moderate/Heavy', WX, 45, '160502', 'Point7', ['warm'], {glyph: g(FREEZE, comma(6.9, 10.9, 0.6), comma(17.2, 10.9, 0.6))}),
     metocSpec('RainOrDrizzleAndSnowLight', 'Rain or Drizzle and Snow - Light', WX, 45, '160601', 'Point7', ['green'], {glyph: g(dot(12, 7), star(12, 16))}),
     metocSpec('RainOrDrizzleAndSnowModerateHeavy', 'Rain or Drizzle and Snow - Moderate/Heavy', WX, 45, '160602', 'Point7', ['green'], {
         glyph: g(star(12, 4.5), dot(12, 12), star(12, 19.5)),
@@ -254,18 +266,18 @@ export const SET45_POINT_SPECS = [
     metocSpec('IceCrystals', 'Ice Crystals (Diamond Dust)', WX, 45, '161100', 'Point7', ['warm'], {glyph: g(line('M3 12H21M7 8.5L3 12L7 15.5M17 8.5L21 12L17 15.5', 1.4))}),
     ...(() => {
         const pellet = (x: number, y: number): GlyphPart[] => [line(`M${x} ${y - 4}L${x + 4} ${y + 3}H${x - 4}Z`, 1.3), dot(x, y + 0.8, 0.9)];
-        const smallPellet = (x: number, apex: number, h = 6.4): GlyphPart[] => [line(`M${x} ${apex}L${x + h / 2} ${apex + h}H${x - h / 2}Z`, 1.3), dot(x, apex + h * 0.63, 0.8)];
+        const smallPellet = (x: number, apex: number, h = 5.6): GlyphPart[] => [line(`M${x} ${apex}L${x + h / 2} ${apex + h}H${x - h / 2}Z`, 1.1), dot(x, apex + h * 0.63, 0.7)];
         return [
             metocSpec('IcePelletsLight', 'Ice Pellets (Sleet) - Light', WX, 45, '161201', 'Point7', ['warm'], {glyph: g(pellet(12, 12))}),
             metocSpec('IcePelletsModerate', 'Ice Pellets (Sleet) - Moderate', WX, 45, '161202', 'Point7', ['warm'], {glyph: g(pellet(12, 7), pellet(7, 16), pellet(17, 16))}),
             // Four smaller pellets in a diamond, apart from each other, as drawn.
             metocSpec('IcePelletsHeavy', 'Ice Pellets (Sleet) - Heavy', WX, 45, '161203', 'Point7', ['warm'], {
-                glyph: g(smallPellet(12, 1.5), smallPellet(8.1, 9), smallPellet(15.9, 9), smallPellet(12, 16.3)),
+                glyph: g(smallPellet(12, 1.2), smallPellet(8.3, 8.6), smallPellet(15.7, 8.6), smallPellet(12, 16)),
             }),
         ] as const;
     })(),
     metocSpec('Inversion', 'Inversion', WX, 45, '161300', 'Point7', ['black'], {
-        glyph: g(line('M5 22V6', 3), line('M3.5 4.5H22', 3), line('M6.5 10Q9 6.5 11.5 9.5T16.5 9.5T21.5 9.5', 1.8)),
+        glyph: g({d: 'M3.5 4.5H22', width: 2, cap: 'butt'}, {d: 'M4.8 22V10.2C4.8 8.6 5.8 7.5 7 7.5C8.6 7.5 9.4 9.5 10.9 9.5C12.4 9.5 13 7.5 14.4 7.5C16 7.5 16.8 9.5 18.4 9.5C19.6 9.5 20.4 8.8 21.2 8.2', width: 1.8, cap: 'butt'}),
     }),
 
     // Storms (Point7).
@@ -279,9 +291,9 @@ export const SET45_POINT_SPECS = [
         glyph: g(dot(8.5, 4, 2), line('M10.6 6.8L13 1.8', 1.2), star(15.8, 4.3, 2), bolt(8, true)),
     }),
     metocSpec('ThunderstormLightModerateHail', 'Thunderstorm Light to Moderate - with Hail', ST, 45, '161404', 'Point7', ['warm'], {
-        glyph: g(line('M12 1L15 7H9Z', 1.3), bolt(8)),
+        glyph: g(line('M12 0.5L14.6 5.6H9.4Z', 1.3), bolt(8)),
     }),
-    metocSpec('ThunderstormHeavyHail', 'Thunderstorm Heavy - with Hail', ST, 45, '161405', 'Point7', ['warm'], {glyph: g(line('M12 1L15 7H9Z', 1.3), bolt(8, true))}),
+    metocSpec('ThunderstormHeavyHail', 'Thunderstorm Heavy - with Hail', ST, 45, '161405', 'Point7', ['warm'], {glyph: g(line('M12 0.5L14.6 5.6H9.4Z', 1.3), bolt(8, true))}),
     metocSpec('FunnelCloud', 'Funnel Cloud (Tornado/Waterspout)', ST, 45, '161406', 'Point7', ['warm'], {
         glyph: g(line('M6.5 3L10 7V17L6.5 21M17.5 3L14 7V17L17.5 21', 1.5)),
     }),
@@ -317,7 +329,7 @@ export const SET45_POINT_SPECS = [
         glyph: g(line('M2 12H21M17.5 8.5L21 12L17.5 15.5', 1.5), line('M15 4.5C12.5 2 8 3.5 9 6.5C10 9.5 15.5 9.5 15.5 14C15.5 18.5 10 20 8 17.5', 1.5)),
     }),
     metocSpec('DustOrSandSevere', 'Dust or Sand - Severe', WX, 45, '161902', 'Point7', ['brown'], {
-        glyph: g(line('M2 10.5H21M2 13.5H21M17 7L21 12L17 17', 1.5), line('M15 4.5C12.5 2 8 3.5 9 6.5C10 9.5 15.5 9.5 15.5 14C15.5 18.5 10 20 8 17.5', 1.5)),
+        glyph: g(line('M2 10.5H19.8M2 13.5H19.8M17 7L21 12L17 17', 1.5), line('M15 4.5C12.5 2 8 3.5 9 6.5C10 9.5 15.5 9.5 15.5 14C15.5 18.5 10 20 8 17.5', 1.5)),
     }),
     metocSpec('DustDevil', 'Dust or Sand - Dust Devil', WX, 45, '161903', 'Point7', ['brown'], {
         glyph: g(line(COIL, 1.5)),
@@ -371,7 +383,7 @@ export const SET45_POINT_SPECS = [
     metocSpec('GroundFlooded', 'Surface Flooded', SG, 45, '190104', 'Point1', ['black'], {glyph: g(BOX, dot(12, 9.5, 1.4), dot(9.5, 14.5, 1.4), dot(14.5, 14.5, 1.4))}),
     metocSpec('GroundFrozen', 'Surface Frozen', SG, 45, '190105', 'Point1', ['black'], {glyph: g(BOX, line('M5 16H19', 1.4))}),
     metocSpec('GroundGlaze', 'Glaze (Thin Ice) on Ground', SG, 45, '190106', 'Point1', ['black'], {
-        glyph: g(BOX, line('M5 13.5Q7 10.5 9 13.5Q10 16.5 12 16.5Q14 16.5 15 13.5Q17 10.5 19 13.5', 1.4)),
+        glyph: g(BOX, line(groundWave(11.5), 1.4)),
     }),
     metocSpec('GroundLooseDustNotCovering', 'Loose Dry Dust or Sand not Covering Ground Completely', SG, 45, '190107', 'Point1', ['black'], {
         glyph: g(OPEN_TOP, {text: 'S', x: 12, y: 12.5, size: 11}),
@@ -380,11 +392,11 @@ export const SET45_POINT_SPECS = [
         glyph: g(BOX, {text: 'S', x: 12, y: 12.5, size: 11}),
     }),
     metocSpec('GroundThickLooseDust', 'Moderate/Thick Loose Dry Dust or Sand Covering Ground Completely', SG, 45, '190109', 'Point1', ['black'], {
-        glyph: g(BOX, {text: 'S', x: 12, y: 12.5, size: 11}, line('M12 6V18', 1.2)),
+        glyph: g(BOX, {text: 'S', x: 12, y: 12.5, size: 11, halo: false}, line('M12 6.2V17.8', 1.2)),
     }),
     metocSpec('GroundExtremelyDry', 'Extremely Dry with Cracks', SG, 45, '190110', 'Point1', ['black'], {glyph: g(BOX, {text: 'D', x: 12, y: 12.5, size: 11})}),
     metocSpec('GroundPredominantlyIce', 'Predominately Ice Covered', SG, 45, '190201', 'Point1', ['black'], {
-        glyph: g(BOX, line('M5 10Q7 7 9 10Q10 13 12 13Q14 13 15 10Q17 7 19 10', 1.4), line('M5 15Q7 12 9 15Q10 18 12 18Q14 18 15 15Q17 12 19 15', 1.4)),
+        glyph: g(BOX, line(groundWave(9.2), 1.4), line(groundWave(12.8), 1.4)),
     }),
     metocSpec('GroundCompactSnowLessHalf', 'Compact or Wet Snow (with or without Ice) Covering Less Than One-Half of Ground', SG, 45, '190202', 'Point1', ['black'], {
         glyph: g(L_SHAPE, asterisk()),
@@ -394,21 +406,21 @@ export const SET45_POINT_SPECS = [
     }),
     metocSpec('GroundCompactSnowEven', 'Even Layer of Compact or Wet Snow Covering Ground Completely', SG, 45, '190204', 'Point1', ['black'], {glyph: g(BOX, asterisk(12, 12.2))}),
     metocSpec('GroundCompactSnowUneven', 'Uneven Layer of Compact or Wet Snow Covering Ground Completely', SG, 45, '190205', 'Point1', ['black'], {
-        glyph: g(BOX, DIAGONAL, asterisk(9.3, 9)),
+        glyph: g(BOX, DIAGONAL, cornerAsterisk()),
     }),
     metocSpec('GroundLooseSnowLessHalf', 'Loose Dry Snow Covering Less Than One-Half of Ground', SG, 45, '190206', 'Point1', ['black'], {
-        glyph: g(L_SHAPE, asterisk(), downArrow(17.1, 5.1)),
+        glyph: g(L_SHAPE, asterisk(), downArrow(17, 5)),
     }),
     metocSpec('GroundLooseSnowAtLeastHalf', 'Loose Dry Snow Covering at least One-Half of Ground, but Ground not Completely Covered', SG, 45, '190207', 'Point1', ['black'], {
-        glyph: g(OPEN_TOP, asterisk(12, 11.7), downArrow(17, 5.1)),
+        glyph: g(OPEN_TOP, asterisk(12, 11.7), downArrow(17, 5)),
     }),
     metocSpec('GroundLooseSnowEven', 'Even Layer of Loose Dry Snow Covering Ground Completely', SG, 45, '190208', 'Point1', ['black'], {
-        glyph: g(BOX, asterisk(12, 12.5), downArrow(17, 6.3)),
+        glyph: g(BOX, asterisk(12, 12.5), downArrow(17, 6.4)),
     }),
     metocSpec('GroundLooseSnowUneven', 'Uneven Layer of Loose Dry Snow Covering Ground Completely', SG, 45, '190209', 'Point1', ['black'], {
-        glyph: g(BOX, DIAGONAL, asterisk(9.3, 9), downArrow(17.2, 9.3)),
+        glyph: g(BOX, DIAGONAL, cornerAsterisk(), downArrow(17, 9.3, 16.9)),
     }),
     metocSpec('GroundSnowDeepDrifts', 'Snow Covering Ground Completely, Deep Drifts', SG, 45, '190210', 'Point1', ['black'], {
-        glyph: g(BOX, DIAGONAL, asterisk(9.3, 9), RIGHT_ARROW),
+        glyph: g(BOX, DIAGONAL, cornerAsterisk(), RIGHT_ARROW),
     }),
 ] as const;

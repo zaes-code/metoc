@@ -19,25 +19,25 @@ const S412_RULES: [MetocGraphicName, string, string, number][] = [
     [N.S412WindWarningStorm, '#ffa500', '#ffa500', 0.5],
     [N.S412WindWarningHurricane, '#ff0000', '#ff0000', 0.5],
     [N.S412WaveWarning2To4m, '#0000ff', '#d2ebf5', 0.4],
-    [N.S412WaveWarning4To6m, '#0000ff', '#add8e6', 0.4],
+    [N.S412WaveWarning4To6m, '#0000ff', '#b4d2eb', 0.4],
     [N.S412WaveWarning6To9m, '#0000ff', '#87ceeb', 0.4],
-    [N.S412WaveWarning9To14m, '#00008b', '#4682b4', 0.5],
+    [N.S412WaveWarning9To14m, '#00008b', '#789bcd', 0.5],
     [N.S412WaveWarningOver14m, '#000080', '#000080', 0.6],
     [N.S412IceAccretionModerate, '#f0c0f0', '#f0c0f0', 0.5],
     [N.S412IceAccretionSevere, '#f000f0', '#f000f0', 0.5],
-    [N.S412RestrictedVisibility, '#787864', '#787864', 0.7],
-    [N.S412Thunderstorm, '#965a28', '#965a28', 0.5],
+    [N.S412RestrictedVisibility, '#434343', '#434343', 0.5],
+    [N.S412Thunderstorm, '#a61c00', '#a61c00', 0.5],
 ];
 
 // The S-411 WMO colour codes, from its seaice_iceact and seaice_icesod style sheets: code → fill.
 const CONCENTRATION: Record<number, string> = {
     1: '#0064ff', 2: '#96c8ff', 3: '#96c8ff', 10: '#8cffa0', 12: '#8cffa0', 13: '#8cffa0', 20: '#8cffa0', 23: '#8cffa0', 24: '#ffff00', 30: '#8cffa0',
     34: '#ffff00', 35: '#ffff00', 40: '#ffff00', 45: '#ffff00', 46: '#ffff00', 50: '#ffff00', 56: '#ffff00', 57: '#ff7d07', 60: '#ffff00', 67: '#ff7d07',
-    68: '#ff7d07', 70: '#ff7d07', 78: '#ff7d07', 79: '#ff0000', 80: '#ff7d07', 81: '#ff0000', 89: '#ff0000', 90: '#ff0000', 91: '#ff0000', 92: '#910000', 99: '#000000',
+    68: '#ff7d07', 70: '#ff7d07', 78: '#ff7d07', 79: '#ff0000', 80: '#ff7d07', 81: '#ff0000', 89: '#ff0000', 90: '#ff0000', 91: '#ff0000', 92: '#910000',
 };
 const STAGE: Record<number, string> = {
-    1: '#96c8ff', 70: '#96c8ff', 80: '#96c8ff', 81: '#f0d2fa', 82: '#ff64ff', 83: '#aa28f0', 84: '#873cd7', 85: '#dc50eb', 86: '#ffff00', 87: '#ffd200',
-    88: '#d7fa82', 89: '#affa00', 91: '#00c814', 93: '#007800', 94: '#007800', 95: '#b46432', 96: '#ff780a', 97: '#c80000', 98: '#ff0000', 99: '#000000',
+    1: '#96c8ff', 70: '#96c8ff', 80: '#96c8ff', 81: '#f0d2fa', 82: '#ff64ff', 83: '#aa28f0', 84: '#873cd7', 85: '#dc50eb', 86: '#ffff00', 87: '#9bd200',
+    88: '#d7fa82', 89: '#affa00', 91: '#00c814', 93: '#007800', 94: '#007800', 95: '#b46432', 96: '#ff780a', 97: '#c80000',
 };
 
 const fillOf = (n: MetocGraphicName) => METOC_GRAPHICS[n].areaStyle?.fill;
@@ -100,11 +100,21 @@ describe('the S-411 ice chart', () => {
         }
     });
 
-    it('fills its areas at half and draws the ice edge and limits as plain 1 mm lines', () => {
+    it('fills glacier ice and the undetermined codes with their symbols, not a colour', () => {
+        for (const n of [N.S411GlacierIce, N.S411StageUnknown, N.S411ConcentrationUnknown]) {
+            expect(fillOf(n), n).toBeUndefined();
+            expect(METOC_GRAPHICS[n].areaStyle?.pattern?.spacingPx, n).toBeCloseTo((10 * 96) / 25.4, 6);
+        }
+        expect(METOC_GRAPHICS[N.S411GlacierIce].s100?.codes).toEqual([98]);
+        expect(METOC_GRAPHICS[N.S411StageUnknown].s100?.codes).toEqual([99]);
+        expect(METOC_GRAPHICS[N.S411ConcentrationUnknown].s100?.codes).toEqual([99]);
+    });
+
+    it('fills its areas at half and draws the ice edge and limits with their line styles', () => {
         expect(fillOf(N.S411ClosePack)?.opacity).toBe(0.5);
         for (const n of [N.S411IceEdge, N.S411LimitOfOpenWater, N.S411LimitOfAllKnownIce]) {
-            expect(METOC_GRAPHICS[n].lineStyle?.widthPx, n).toBeCloseTo(96 / 25.4, 6);
-            expect(METOC_GRAPHICS[n].lineStyle?.decorations, n).toBeUndefined();
+            expect(METOC_GRAPHICS[n].lineStyle?.widthPx, n).toBeCloseTo((0.4 * 96) / 25.4, 6);
+            expect(METOC_GRAPHICS[n].lineStyle?.decorations, n).toEqual(METOC_GRAPHICS[N.S411IcebergLimit].lineStyle?.decorations);
         }
         expect([N.S411IceEdge, N.S411LimitOfOpenWater, N.S411LimitOfAllKnownIce].map((n) => METOC_GRAPHICS[n].colors[0])).toEqual(['black', '#ff0000', '#00ff00']);
     });

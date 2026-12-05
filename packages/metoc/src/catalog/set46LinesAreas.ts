@@ -70,7 +70,7 @@ const fill = (color: MetocColor) => A({fill: {color}, outline: null});
 
 export const SET46_LINE_AREA_SPECS = [
     // Ice limits and openings (Line1).
-    metocSpec('LimitsVisualObservation', 'Limits - Limits of Visual Observation', ICE, 46, '110501', 'Line1', ['black'], L({color: 'main', hideLine: true, decorations: [{kind: 'glyph', glyph: ELLIPSE, spacingPx: 20}]})),
+    metocSpec('LimitsVisualObservation', 'Limits - Limits of Visual Observation', ICE, 46, '110501', 'Line1', ['black'], L({color: 'main', hideLine: true, decorations: [{kind: 'glyph', glyph: ELLIPSE, spacingPx: 24}]})),
     metocSpec('LimitsUndercast', 'Limits - Limits of Undercast', ICE, 46, '110502', 'Line1', ['black'], L({color: 'main', hideLine: true, decorations: [{kind: 'glyph', glyph: CUP, spacingPx: 17}]})),
     metocSpec('LimitsRadarObservation', 'Limits - Limits of Radar Observation', ICE, 46, '110503', 'Line1', ['black'], L({color: 'main', hideLine: true, decorations: [{kind: 'glyph', glyph: ELLIPSE_X, spacingPx: 26}]})),
     metocSpec('ObservedIceEdge', 'Limits - Observed Ice Edge or Boundary', ICE, 46, '110504', 'Line1', ['black'], L({color: 'main', widthPx: 2.5})),
@@ -91,7 +91,7 @@ export const SET46_LINE_AREA_SPECS = [
     // Depth and coast.
     metocSpec('DepthCurve', 'Depth - Depth Curve', DEP, 46, '120102', 'Line1', [CHART_GRAY], {...L({color: 'main', widthPx: 1.3}), valueField: {label: 'Depth', placeholder: '20'}}),
     metocSpec('DepthContour', 'Depth - Depth Contour', DEP, 46, '120103', 'Line1', [CHART_GRAY], {...L({color: 'main', widthPx: 1.3}), valueField: {label: 'Depth', placeholder: '20'}}),
-    metocSpec('DepthArea', 'Depth - Depth Area', DEP, 46, '120104', 'Area2', ['rgb(14, 97, 250)'], A({fill: {color: 'rgb(255, 255, 255)', opacity: 0.55}, outline: {color: 'main', widthPx: 3}, bands: [{color: 'rgb(107, 186, 253)', widthPx: 8, insetPx: 5.5}]})),
+    metocSpec('DepthArea', 'Depth - Depth Area', DEP, 46, '120104', 'Area2', ['rgb(14, 97, 250)'], A({fill: {color: 'rgb(255, 255, 255)', opacity: 0.55}, outline: {color: 'main', widthPx: 6}, bands: [{color: 'rgb(107, 186, 253)', widthPx: 6, insetPx: 6}]})),
     metocSpec('Coastline', 'Coastal Hydrography - Coastline', DEP, 46, '120201', 'Line1', [CHART_GRAY], L({color: 'main', widthPx: 1.6})),
     metocSpec('Island', 'Coastal Hydrography - Island', DEP, 46, '120202', 'Area2', [TAN], A({fill: {color: 'main'}, outline: null})),
     metocSpec('Beach', 'Coastal Hydrography - Beach', DEP, 46, '120203', 'Area2', ['rgb(210, 160, 140)'], A({
@@ -137,14 +137,14 @@ export const SET46_LINE_AREA_SPECS = [
     metocSpec('Seawall', 'Shoreline Protection - Seawall', POR, 46, '120328', 'Line1', ['gray'], L({color: 'main', widthPx: 1.5})),
 
     // Aids to navigation and hazards.
-    metocSpec('PerchesStakesArea', 'Aids to Navigation - Perches/Stakes - Area', NAV, 46, '120405', 'Area2', [DEEP_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 1.5, dash: [1, 2]}})),
+    metocSpec('PerchesStakesArea', 'Aids to Navigation - Perches/Stakes - Area', NAV, 46, '120405', 'Area2', [DEEP_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 2.5, dash: [2.5, 3]}})),
     metocSpec('LeadingLine', 'Aids to Navigation - Leading Line', NAV, 46, '120407', 'Line1', ['black'], L({color: 'main', widthPx: 2, dash: [6, 4], decorations: [{kind: 'solidThenDashed', split: 0.55}]})),
-    metocSpec('UnderwaterDanger', 'Dangers/Hazards - Underwater Danger/Hazard', HAZ, 46, '120503', 'Area2', [WATER_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 1.5, dash: [1, 2]}})),
+    metocSpec('UnderwaterDanger', 'Dangers/Hazards - Underwater Danger/Hazard', HAZ, 46, '120503', 'Area2', [WATER_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 2.5, dash: [2.5, 3]}})),
     metocSpec('FoulGroundArea', 'Dangers/Hazards - Foul Ground - Area', HAZ, 46, '120505', 'Area2', ['gray'], A({outline: null, pattern: {glyph: HASH, spacingPx: 30}})),
     metocSpec('KelpArea', 'Dangers/Hazards - Kelp/Seaweed - Area', HAZ, 46, '120507', 'Area2', ['gray'], A({outline: null, pattern: {glyph: KELP, spacingPx: 34}})),
     metocSpec('Breakers', 'Dangers/Hazards - Breakers', HAZ, 46, '120511', 'Line1', [CHART_GRAY], L({color: 'main', widthPx: 1.5, dash: [5, 4]})),
     metocSpec('Reef', 'Dangers/Hazards - Reef', HAZ, 46, '120512', 'Line1', ['black'], L({color: 'main', widthPx: 1.4, hideLine: true, decorations: [{kind: 'glyph', glyph: REEF_TOOTH, spacingPx: 14}]})),
-    metocSpec('DiscoloredWater', 'Dangers/Hazards - Discolored Water', HAZ, 46, '120514', 'Area2', [WATER_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 1.5, dash: [1, 2]}})),
+    metocSpec('DiscoloredWater', 'Dangers/Hazards - Discolored Water', HAZ, 46, '120514', 'Area2', [WATER_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 2.5, dash: [2.5, 3]}})),
 
     // Currents: an arrow, with no feather on the ebb and one on the flood.
     metocSpec('CurrentFlowEbb', 'Tide and Current - Current Flow - Ebb', TID, 46, '120702', 'Line1', [CHART_GRAY], L({color: 'main', widthPx: 1.8, decorations: [{kind: 'arrow', sizePx: 11}]})),
@@ -164,13 +164,14 @@ export const SET46_LINE_AREA_SPECS = [
     // Beach slope.
     metocSpec('BeachSlopeFlat', 'Beach Slope - Flat', BCH, 46, '130201', 'Area2', ['rgb(200, 200, 200)'], A({outline: {color: 'main', widthPx: 2}})),
     metocSpec('BeachSlopeGentle', 'Beach Slope - Gentle', BCH, 46, '130202', 'Area2', ['rgb(130, 130, 130)'], A({outline: {color: 'main', widthPx: 2}})),
-    metocSpec('BeachSlopeModerate', 'Beach Slope - Moderate', BCH, 46, '130203', 'Area2', ['rgb(150, 150, 150)'], A({
+    // The drawings set each slope's dots and outline in one grey: light (192) for moderate, dark (128) for steep.
+    metocSpec('BeachSlopeModerate', 'Beach Slope - Moderate', BCH, 46, '130203', 'Area2', ['rgb(192, 192, 192)'], A({
         outline: {color: 'main', widthPx: 1.5},
-        dots: {color: 'rgb(200, 200, 200)', spacingPx: 8, radiusPx: 1},
+        dots: {color: 'main', spacingPx: 8, radiusPx: 1},
     })),
-    metocSpec('BeachSlopeSteep', 'Beach Slope - Steep', BCH, 46, '130204', 'Area2', ['rgb(150, 150, 150)'], A({
+    metocSpec('BeachSlopeSteep', 'Beach Slope - Steep', BCH, 46, '130204', 'Area2', ['rgb(128, 128, 128)'], A({
         outline: {color: 'main', widthPx: 1.5},
-        dots: {color: 'rgb(120, 120, 120)', spacingPx: 8, radiusPx: 1},
+        dots: {color: 'main', spacingPx: 8, radiusPx: 1},
     })),
 
     // Mine warfare bottom descriptors: solid fills in the standard's exact colours.
@@ -235,8 +236,8 @@ export const SET46_LINE_AREA_SPECS = [
 
     // Man-made structures.
     metocSpec('SubmarineCable', 'Man-Made Structures - Submarine Cable', MAN, 46, '160100', 'Line1', ['magenta'], L({color: 'main', widthPx: 2, decorations: [{kind: 'wave', amplitudePx: 6, wavelengthPx: 22}]})),
-    metocSpec('SubmergedCrib', 'Man-Made Structures - Submerged Crib', MAN, 46, '160200', 'Area2', [DEEP_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 1.5, dash: [1, 2]}})),
+    metocSpec('SubmergedCrib', 'Man-Made Structures - Submerged Crib', MAN, 46, '160200', 'Area2', [DEEP_BLUE], A({fill: {color: 'main'}, outline: {color: 'black', widthPx: 2.5, dash: [2.5, 3]}})),
     metocSpec('Canal', 'Man-Made Structures - Canal', MAN, 46, '160300', 'Line1', ['black'], L({color: 'main', widthPx: 5})),
-    metocSpec('OilGasRigField', 'Man-Made Structures - Oil/Gas Rig Field', MAN, 46, '160700', 'Area2', [CHART_GRAY], A({outline: null, dots: {color: 'main', spacingPx: 12, radiusPx: 1.6}})),
+    metocSpec('OilGasRigField', 'Man-Made Structures - Oil/Gas Rig Field', MAN, 46, '160700', 'Area2', [CHART_GRAY], A({outline: null, dots: {color: 'main', spacingPx: 12, radiusPx: 3}})),
     metocSpec('Pipeline', 'Man-Made Structures - Pipelines/Pipe', MAN, 46, '160800', 'Line1', [CHART_GRAY], L({color: 'main', hideLine: true, decorations: [{kind: 'glyph', glyph: PIPE, spacingPx: 18}]})),
 ] as const;
